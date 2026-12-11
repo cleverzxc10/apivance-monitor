@@ -3,7 +3,7 @@
 | Archivo o carpeta | Contenido |
 |---|---|
 | `Informe_ApiVance_Monitor.tex` | Fuente LaTeX del informe |
-| `Informe_ApiVance_Monitor.pdf` | Informe final compilado |
+| `Informe_ApiVance_Monitor.pdf` | Informe final compilado, con formato APA 7.ª edición (trabajo de estudiante) |
 | `enunciado/` | Enunciado original de la práctica  |
 | `figuras/` | Figuras usadas por el informe (fotos recortadas, logotipo, capturas, gráficos) |
 | `imagenes/` | Fotografías originales del proyecto |
