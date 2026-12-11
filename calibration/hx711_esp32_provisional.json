@@ -1,0 +1,53 @@
+{
+  "profile_id": "esp32-a64-2026-11-18",
+  "status": "provisional_not_validated",
+  "date_local": "2026-11-18",
+  "timezone": "America/Lima",
+  "board": "ESP32-S3-WROOM-1 N16R8",
+  "reader": "Bee firmware, direct HX711 reader with critical section",
+  "channel": "A",
+  "gain": 64,
+  "hx711_supply_v_nominal": 3.3,
+  "supply_voltage_measured": false,
+  "pins": {"dout": 4, "sck": 5},
+  "cell_center_wire": "yellow",
+  "base": "current experimental platform on four cell supports; mechanical accuracy not validated",
+  "nominal_reference_mass_kg": 0.511,
+  "reference_mass_traceable": false,
+  "samples_per_tare_or_calibration": 25,
+  "offset_counts": -46289,
+  "loaded_mean_counts": -237067,
+  "delta_counts": -190778,
+  "counts_per_kg": -373342.46875,
+  "formula": "kg = (raw_counts - offset_counts) / counts_per_kg",
+  "nvs": {
+    "namespace": "bee-scale",
+    "key": "profile",
+    "format_version": 1,
+    "record_bytes": 32,
+    "checksum_algorithm": "FNV-1a 32-bit",
+    "checksum_hex": "0BB1B7E2",
+    "write_readback_verified": true,
+    "restart_verified": true,
+    "calibration_saved": true
+  },
+  "validation": {
+    "reference_reading_kg_from_profile": 0.5109999959,
+    "first_live_reading_kg": 0.510,
+    "last_live_reading_kg": 0.475,
+    "observation_window_s": 68.06,
+    "includes_persistence_test_restart": true,
+    "observed_change_kg": -0.035,
+    "independent_reference_mass_checked": false,
+    "zero_return_after_this_calibration_checked": false
+  },
+  "limitations": [
+    "Saved at user request to continue development; accuracy remains unvalidated",
+    "With the nominal reference mass still placed, readings changed from 0.510 to 0.475 kg over about 68 seconds including a restart",
+    "Current calibration signal of 190778 counts differs greatly from the earlier reference-mass comparison of 7260.2 counts; repeatability pending",
+    "Earlier empty-platform observation drifted by 140 counts over the final 25 seconds",
+    "Reference mass is nominal, not independently verified",
+    "Corner response, linearity, long-term drift, capacity and mechanical repeatability remain unvalidated",
+    "A change of gain, supply, wiring, platform or supports requires checking the tare and calibration again"
+  ]
+}

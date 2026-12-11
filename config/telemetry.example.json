@@ -1,0 +1,11 @@
+{
+  "project_id": "PROJECT_REF",
+  "supabase_url": "https://PROJECT_REF.supabase.co",
+  "publishable_key": "sb_publishable_REEMPLAZAR",
+  "device_id": "00000000-0000-4000-8000-000000000000",
+  "device_name": "Colmena 01",
+  "wifi_ssid": "RED_2_4_GHZ",
+  "wifi_password": "REEMPLAZAR",
+  "device_token": "REEMPLAZAR_POR_CAPACIDAD_DE_ESCRITURA",
+  "viewer_token": "REEMPLAZAR_POR_CAPACIDAD_DE_LECTURA"
+}
