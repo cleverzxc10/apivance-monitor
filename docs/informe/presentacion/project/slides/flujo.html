@@ -1,0 +1,14 @@
+<section id="flujo" class="dark">
+<div class="head">
+<p class="eyebrow rise">Flujo de datos</p>
+<h2 class="rise" style="--i:1;">Tres caminos desde el sensor hasta el usuario</h2>
+</div>
+<div class="frame fadein" style="--i:2; padding:24px;"><img src="/_blob/7a0de66f811f4bc0b49374dd78b51ea1" alt="Arquitectura de software con tres filas: tiempo real, histórico y audio bajo demanda, desde el ESP32-S3 hasta la aplicación a través de las funciones de Supabase" style="width:1080px; height:350px; object-fit:contain;"></div>
+<div class="grid3" style="gap:24px;">
+<div class="card rise" style="--i:3; padding:24px 28px;"><p class="k">Tiempo real</p><p class="t" style="font-size:24px;">bee-ingest valida y guarda; Realtime y bee-live lo empujan a la app por WSS.</p></div>
+<div class="card rise" style="--i:4; padding:24px 28px;"><p class="k">Histórico</p><p class="t" style="font-size:24px;">Búfer en PSRAM → bee-history → tabla sin duplicados → consultas de la app.</p></div>
+<div class="card rise" style="--i:5; padding:24px 28px;"><p class="k">Audio bajo demanda</p><p class="t" style="font-size:24px;">Solo cuando alguien escucha: bloques ADPCM de 1 s por un canal privado.</p></div>
+</div>
+<p class="foot"><span>APIVANCE · Arquitectura de software</span><span>7</span></p>
+<aside>Explicar los tres caminos. Tiempo real: cada 2 s una petición HTTPS a bee-ingest, que valida la capacidad del dispositivo y el contrato JSON; el cambio llega a la app por WebSocket. Histórico: el ESP32 guarda una muestra cada 120 s en su memoria y la sube por lotes; la clave dispositivo-arranque-secuencia evita duplicados. Audio: el ESP32 solo sube audio mientras la app lo solicita. En la red local la app se conecta directo al ESP32 por TCP.</aside>
+</section>

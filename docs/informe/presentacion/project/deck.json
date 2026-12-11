@@ -1,0 +1,23 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-11-24T17:20:00Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "APIVANCE – Exposición",
+  "cover": "cover",
+  "order": ["cover", "problema", "objetivos", "solucion", "funcionamiento", "sensores", "flujo", "hardware", "campo", "tecnologias", "supabase", "supabase-datos", "app-panel", "historial", "estetoscopio", "registro", "resultados", "presupuesto", "demo", "limitaciones", "cierre"],
+  "sections": {
+    "s1": {"description": "Presentación del equipo y del proyecto", "start": "cover"},
+    "s2": {"description": "Problema que resuelve el proyecto y objetivos planteados", "start": "problema"},
+    "s3": {"description": "Qué es APIVANCE y cómo funciona el sistema físico", "start": "solucion"},
+    "s4": {"description": "Tecnologías utilizadas y backend en la nube", "start": "tecnologias"},
+    "s5": {"description": "Principales funcionalidades de la aplicación Android", "start": "app-panel"},
+    "s6": {"description": "Resultados de las pruebas y costo del prototipo", "start": "registro"},
+    "s7": {"description": "Guion de la demostración, limitaciones y cierre", "start": "demo"}
+  },
+  "faces": {
+    "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"},
+    "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"}
+  },
+  "designSystems": []
+}

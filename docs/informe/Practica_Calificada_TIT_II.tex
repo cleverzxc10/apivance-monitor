@@ -1,0 +1,1038 @@
+% =============================================================================
+% Informe del proyecto – Taller de Innovación Tecnológica
+% APIVANCE: sistema IoT de monitoreo no invasivo de colmenas con ESP32-S3
+% Compilación: tectonic Practica_Calificada_TIT_II.tex   (o xelatex ×2)
+% =============================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------------------------------------------------------------- Idioma y tipografía
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.85]}{\setmonofont{Latin Modern Mono}}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{csquotes}
+\addto\captionsspanish{\renewcommand{\contentsname}{Índice}}
+
+% ---------------------------------------------------------------- Página
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.25}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+% ---------------------------------------------------------------- Paquetes
+\usepackage{xcolor}
+\definecolor{unajnavy}{HTML}{000262}
+\definecolor{honey}{HTML}{C77700}
+\definecolor{teal}{HTML}{0E8C7E}
+\definecolor{codebg}{HTML}{F6F7F9}
+\definecolor{rule}{HTML}{C3CBD6}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[labelfont=bf,font=small,labelsep=period,justification=centering]{caption}
+\usepackage{subcaption}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{enumitem}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\usepackage{amsmath,amssymb}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds,calc}
+\usepackage{listings}
+\usepackage[round,authoryear,semicolon]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% ---------------------------------------------------------------- Títulos
+\titleformat{\chapter}[hang]{\normalfont\LARGE\bfseries\color{unajnavy}}{\thechapter.}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{14pt}
+\titleformat{\section}{\normalfont\Large\bfseries\color{unajnavy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsubsection}{0.6em}{}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand*\l@figure{\@dottedtocline{1}{1.5em}{2.9em}}
+\renewcommand*\l@table{\@dottedtocline{1}{1.5em}{2.9em}}
+\makeatother
+
+% ---------------------------------------------------------------- Encabezados
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Taller de Innovación Tecnológica}
+\fancyhead[R]{\small\color{gray}Proyecto APIVANCE}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------------------------------------------------------------- Código
+\lstdefinestyle{apivance}{
+  basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{rule}, framesep=4pt, xleftmargin=6pt, xrightmargin=6pt,
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt, breaklines=true,
+  keywordstyle=\color{unajnavy}\bfseries, commentstyle=\color{teal}\itshape, stringstyle=\color{honey},
+  showstringspaces=false, tabsize=2, columns=fullflexible, keepspaces=true,
+  extendedchars=true, inputencoding=utf8,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1
+           {°}{{\textdegree}}1 {—}{{---}}1 {–}{{--}}1 {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+           {≈}{{$\approx$}}1 {→}{{$\rightarrow$}}1 {µ}{{$\mu$}}1 {·}{{$\cdot$}}1 {×}{{$\times$}}1
+}
+\lstset{style=apivance}
+\renewcommand{\lstlistingname}{Código}
+\lstdefinelanguage{TypeScript}{
+  keywords={const,let,var,function,return,if,else,for,while,try,catch,throw,new,async,await,import,from,export,typeof,instanceof,switch,case,break,default,true,false,null,undefined,of,continue},
+  sensitive=true, comment=[l]{//}, morecomment=[s]{/*}{*/}, morestring=[b]", morestring=[b]'
+}
+
+% ---------------------------------------------------------------- Entorno de figura de foto
+\newcommand{\foto}[3][0.8\linewidth]{%
+  \begin{figure}[H]\centering\includegraphics[width=#1]{#2}\caption{#3}\end{figure}}
+
+\hypersetup{pdftitle={Informe del proyecto APIVANCE – Taller de Innovación Tecnológica},
+  pdfauthor={Hinojosa Apaza, Larico Ccaso, Huacani Diaz, Flores Torres, Mamani Huallpa, Huaracallo Sucari},
+  pdfsubject={Monitoreo no invasivo de colmenas con ESP32-S3}}
+
+\begin{document}
+
+% =============================================================================
+% 1. PORTADA (diseño de template.docx: Times New Roman, centrado, interlineado 1,15)
+% =============================================================================
+\newgeometry{top=2.43cm,bottom=2.43cm,left=2.54cm,right=2.54cm}
+\begin{titlepage}
+\centering
+\setstretch{1.15}
+{\fontsize{15}{17.3}\selectfont\bfseries
+UNIVERSIDAD NACIONAL DE JULIACA\par
+{\color{unajnavy}FACULTAD DE CIENCIAS DE LA INGENIERÍA}\par
+ESCUELA PROFESIONAL:\par
+{\color{unajnavy}INGENIERÍA DE SISTEMAS Y DESARROLLO DE SOFTWARE}\par}
+\vspace{0.45cm}
+\includegraphics[width=13.5cm]{figuras/logo_unaj.png}\par
+\vspace{0.45cm}
+{\fontsize{15}{17.3}\selectfont\bfseries\color{unajnavy}
+INFORME DEL PROYECTO\par
+APIVANCE: SISTEMA IoT DE MONITOREO NO INVASIVO\par
+DE COLMENAS CON ESP32-S3\par}
+\vspace{0.6cm}
+{\fontsize{17}{19.6}\selectfont
+\textbf{Asignatura:}\par
+Taller de Innovación Tecnológica\par
+\vspace{0.25cm}
+\textbf{Docente:}\par
+Mgtr. Zulma Santos Ventura\par
+\vspace{0.25cm}
+\textbf{Presentado por:}\par
+Hinojosa Apaza Jhon Yossep\par
+Larico Ccaso Ronal Abelin\par
+Huacani Diaz Yhon Alvaro\par
+Flores Torres Héctor Carlos\par
+Mamani Huallpa Clever Nandor\par
+Huaracallo Sucari Jhon Alex\par
+\vfill
+\textbf{Semestre académico 2026-II}\par
+\textbf{Juliaca-Perú}\par}
+\end{titlepage}
+\restoregeometry
+
+% =============================================================================
+% 2. ÍNDICE
+% =============================================================================
+\pagenumbering{roman}
+\setcounter{page}{2}
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+% =============================================================================
+\chapter{Introducción}
+% =============================================================================
+La apicultura sostiene la producción de miel, polen y propóleo y, sobre todo, la polinización de cultivos y flora silvestre. Su manejo tradicional se basa en inspecciones manuales periódicas: el apicultor abre la colmena, retira los cuadros y evalúa a simple vista la cría, las reservas y el comportamiento de la colonia. Este procedimiento es necesario, pero solo ofrece una fotografía puntual del estado de la colmena, consume tiempo de traslado hasta el apiario y altera temporalmente la colonia, que pierde calor y se agita cada vez que se abre.
+
+La \emph{apicultura de precisión} propone complementar esas inspecciones con sensores que registran de forma continua variables físicas relacionadas con el estado de la colonia \citep{zacepins2015,meikle2015}. En ese contexto se desarrolló \textbf{APIVANCE}, un prototipo de monitoreo no invasivo construido alrededor de un microcontrolador ESP32-S3. El sistema mide la temperatura y la humedad relativa de la cámara de cría y del alza mediante dos sensores SHT31, el peso de la colmena con cuatro celdas de carga y un convertidor HX711, la vibración de la estructura con un acelerómetro ADXL345 y el sonido interior y de la piquera con dos micrófonos digitales INMP441.
+
+El ESP32-S3 adquiere las mediciones cada dos segundos, las empaqueta en un formato JSON versionado y las envía por Wi-Fi, mediante HTTPS con verificación de certificado, a un backend en Supabase. Allí, funciones de servidor validan cada paquete, conservan la última lectura y la retransmiten en tiempo real por WebSocket seguro a una aplicación Android nativa. Además, el dispositivo registra automáticamente una muestra completa de todos los sensores cada 120 segundos en una tabla histórica; si se interrumpe la red, conserva las muestras en su memoria PSRAM y las sube al reconectarse. El sistema permite también escuchar en vivo el sonido de la colmena, tanto en la red local como por Internet.
+
+El documento se organiza de la siguiente manera: el capítulo~2 plantea el problema y la pregunta de investigación; el capítulo~3 define los objetivos; el capítulo~4 justifica el proyecto; el capítulo~5 presenta el marco teórico; los capítulos~6 a~9 describen el diseño preliminar, la selección de componentes, el diagrama esquemático y el presupuesto; el capítulo~10 detalla la implementación y las simulaciones; el capítulo~11 presenta el componente de valor agregado (la plataforma de visualización con alertas tempranas) y su impacto social; el capítulo~12 expone los escenarios de prueba y sus resultados; los capítulos~13 a~15 discuten las limitaciones, las conclusiones y las recomendaciones; finalmente se incluyen las referencias y los anexos con capturas de la aplicación y extractos del código fuente.
+
+% =============================================================================
+\chapter{Planteamiento del problema}
+% =============================================================================
+\section{Descripción de la problemática}
+El apicultor necesita conocer con oportunidad si una colonia mantiene su termorregulación, si acumula o pierde reservas, si se prepara para enjambrar o si sufre una perturbación externa. Sin embargo, la única fuente de información habitual es la inspección manual, que se realiza cada cierto número de días y exige abrir la colmena. Entre una visita y otra, los cambios relevantes pasan inadvertidos, y la propia inspección modifica las condiciones que se pretende observar.
+
+\section{Causas}
+\begin{itemize}
+  \item \textbf{Ausencia de medición continua.} Los apiarios suelen ubicarse lejos de la vivienda del apicultor y carecen de instrumentación; la información depende de visitas presenciales.
+  \item \textbf{Carácter invasivo de la inspección.} Abrir la colmena expone la cría a la temperatura exterior y altera a las abejas; por ello las inspecciones se espacian, lo que reduce todavía más la información disponible.
+  \item \textbf{Variables difíciles de percibir a simple vista.} La temperatura del nido, la variación diaria del peso o los cambios en el sonido de la colonia no se aprecian de forma fiable sin instrumentos \citep{meikle2015,ferrari2008}.
+  \item \textbf{Costo y disponibilidad de soluciones comerciales.} Los sistemas de monitoreo existentes en el mercado internacional, como BroodMinder o Arnia, son importados, dependen de suscripciones o de pasarelas propietarias y no siempre se adaptan a las condiciones locales.
+\end{itemize}
+
+\section{Consecuencias actuales}
+\begin{itemize}
+  \item Eventos como la enjambrazón, la pérdida de reservas o una falla de termorregulación se detectan tarde, cuando el daño ya ocurrió; la salida de un enjambre puede suponer la pérdida de una parte importante de la población de la colonia \citep{seeley2010}.
+  \item Se realizan aperturas innecesarias de colmenas sanas, con el consiguiente estrés para la colonia y costo de tiempo y traslado para el productor.
+  \item Las decisiones de manejo (alimentación, cosecha, ampliación con alzas) se basan en apreciaciones subjetivas y no en registros históricos comparables.
+  \item No existe una base de datos que permita estudiar el comportamiento de la colonia a lo largo de días o semanas ni comparar periodos.
+\end{itemize}
+
+\section{Formulación del problema}
+A partir de lo expuesto, se plantea la siguiente pregunta de investigación:
+
+\begin{quote}\itshape
+¿Cómo diseñar e implementar un sistema IoT de bajo costo, basado en el microcontrolador ESP32-S3, que permita monitorear de forma continua y no invasiva el microclima, el peso, la vibración y la actividad acústica de una colmena, y que ponga esa información a disposición del apicultor en tiempo real y como registro histórico?
+\end{quote}
+
+% =============================================================================
+\chapter{Objetivos generales y específicos}
+% =============================================================================
+\section{Objetivo general}
+Desarrollar un sistema IoT de monitoreo no invasivo de colmenas basado en el microcontrolador ESP32-S3, que adquiera variables de microclima, peso, vibración y sonido, las transmita de forma segura a la nube y permita al apicultor consultarlas en tiempo real y como registro histórico.
+
+\section{Objetivos específicos}
+\begin{enumerate}[label=OE\arabic*.,leftmargin=3em]
+  \item Integrar al ESP32-S3 los siete sensores del prototipo (dos SHT31, cuatro celdas de carga con un HX711, un ADXL345 y dos INMP441) mediante dos buses I\textsuperscript{2}C, un bus I\textsuperscript{2}S y la interfaz serie del HX711, obteniendo un paquete de lecturas cada 2~s con el estado de cada sensor.
+  \item Implementar la transmisión segura de las mediciones por Wi-Fi y HTTPS hacia Supabase, con validación del contrato de datos en el servidor y visualización en la aplicación con una antigüedad de recepción no mayor de 10~s.
+  \item Registrar automáticamente una muestra completa de los sensores cada 120~s (intervalo configurable entre 30~s y 60~min), sin registros duplicados y recuperando las muestras tomadas durante cortes de red de hasta 48~h.
+  \item Habilitar la escucha remota del sonido de la colmena comprimiendo el audio estéreo de 16~kHz a 16~kB/s con una relación señal-ruido de codificación de al menos 25~dB.
+  \item Verificar el funcionamiento del sistema mediante simulaciones de software, pruebas unitarias y pruebas de banco y de campo documentadas.
+\end{enumerate}
+
+% =============================================================================
+\chapter{Justificación del proyecto}
+% =============================================================================
+\section{Justificación técnica}
+El ESP32-S3 integra en un solo módulo un procesador de doble núcleo de hasta 240~MHz, Wi-Fi de 2,4~GHz, periféricos I\textsuperscript{2}C e I\textsuperscript{2}S y, en la variante N16R8, 16~MB de memoria flash y 8~MB de PSRAM \citep{esp32s3}. Esta combinación permite leer todos los sensores, procesar audio en tiempo real, mantener un búfer de 48~horas de muestras y comunicarse directamente con la nube sin una pasarela intermedia. Los sensores elegidos son digitales y ampliamente documentados, lo que simplifica el cableado y la calibración. El uso de un backend gestionado (Supabase, sobre PostgreSQL) evita mantener servidores propios y aporta autenticación, base de datos relacional y difusión en tiempo real.
+
+\section{Justificación económica}
+El costo referencial de los componentes electrónicos del prototipo es de S/~382,83 (capítulo~\ref{cap:presupuesto}), sin suscripciones obligatorias: el backend funciona en el plan gratuito de Supabase durante la etapa experimental y la aplicación Android se distribuye directamente. Frente a las soluciones comerciales importadas, que suelen requerir hardware propietario y pagos periódicos, APIVANCE emplea componentes disponibles en el mercado local y software propio, lo que facilita su replicación y mantenimiento.
+
+\section{Justificación social y ambiental}
+Las abejas melíferas son polinizadoras esenciales para la agricultura y para los ecosistemas. Herramientas que ayuden a conservar colonias sanas contribuyen tanto a la economía de los apicultores como a la biodiversidad. El monitoreo continuo reduce las aperturas innecesarias de colmenas, con lo que disminuye el estrés de la colonia, y permite detectar a tiempo situaciones que de otro modo provocarían pérdidas.
+
+\section{Aporte a la sociedad}
+APIVANCE responde a una necesidad concreta del apicultor: saber qué ocurre dentro de su colmena sin tener que abrirla ni trasladarse constantemente al apiario. El sistema traduce variables físicas en información comprensible —temperatura y humedad del nido, peso, nivel de vibración y sonido— disponible en un teléfono móvil, con registros que se conservan y pueden exportarse. Esto democratiza herramientas de la apicultura de precisión que hasta ahora estaban limitadas a soluciones comerciales costosas, y sienta una base de datos local que puede servir a futuros estudios sobre el comportamiento de las colonias en las condiciones del altiplano. Además, al ser un desarrollo abierto realizado por estudiantes de la Universidad Nacional de Juliaca, fortalece la transferencia de tecnología desde la universidad hacia los productores de la región.
+
+% =============================================================================
+\chapter{Marco teórico}
+% =============================================================================
+\section{Antecedentes y estado del arte}
+\begin{itemize}
+  \item \citet{zacepins2015} revisan los desafíos de la apicultura de precisión y proponen una arquitectura de tres niveles: adquisición de datos en la colmena, transmisión y análisis para la toma de decisiones. Señalan la temperatura, el peso y el sonido como las variables más informativas.
+  \item \citet{meikle2015} muestran que el registro continuo del peso y de la temperatura permite identificar la ganancia diaria de néctar, el consumo de reservas y patrones de actividad que no son visibles en inspecciones puntuales.
+  \item \citet{ferrari2008} registran el sonido, la temperatura y la humedad de colmenas y documentan cambios en el espectro acústico durante el periodo previo a la enjambrazón, lo que respalda el uso de micrófonos como sensores no invasivos.
+  \item \citet{kviesis2015} comparan arquitecturas de sistemas de monitoreo de temperatura en tiempo real para colonias de abejas, incluyendo nodos inalámbricos y servidores remotos.
+  \item \citet{cecchi2020} presentan un sistema de medición multisensor para colmenas con temperatura, humedad, peso, gases y sonido, conectado a la nube, con un enfoque similar al de este proyecto.
+  \item En el mercado existen productos comerciales como BroodMinder (sensores de temperatura, humedad y peso) y Arnia (monitoreo con sonido), que validan la utilidad del enfoque, aunque son importados y dependen de plataformas propietarias.
+\end{itemize}
+
+APIVANCE retoma estas experiencias e integra en un solo nodo de bajo costo cuatro tipos de variables (microclima en dos niveles, peso, vibración y sonido estéreo), con transmisión directa a la nube, registro histórico tolerante a cortes de red y escucha acústica remota.
+
+\section{Principios físicos de las variables medidas}
+\subsection{Temperatura y humedad relativa}
+El SHT31 integra en un mismo chip un sensor de humedad capacitivo y un sensor de temperatura de banda prohibida (\emph{bandgap}). En el sensor de humedad, un polímero dieléctrico absorbe vapor de agua y modifica su permitividad, con lo que varía la capacidad del condensador; el circuito interno convierte esa capacidad en humedad relativa, compensada con la temperatura medida \citep{sht3x}. La colonia regula la temperatura de la cámara de cría alrededor de 34–35~°C; en este proyecto el intervalo de 34,5–35,5~°C se usa como referencia de trabajo, no como regla diagnóstica validada.
+
+\subsection{Peso: galgas extensométricas y puente de Wheatstone}
+Cada celda de carga contiene galgas extensométricas adheridas a un cuerpo metálico. Al aplicar una fuerza, el cuerpo se deforma y la resistencia de la galga cambia de forma proporcional a la deformación unitaria:
+\begin{equation}
+\frac{\Delta R}{R} = GF\cdot\varepsilon ,
+\end{equation}
+donde $GF$ es el factor de galga y $\varepsilon$ la deformación. Las cuatro celdas de medio puente del prototipo se combinan en un puente de Wheatstone completo; al excitarlo con una tensión $V_{ex}$, la tensión diferencial de salida es proporcional a la carga total:
+\begin{equation}
+V_{out} = V_{ex}\left(\frac{R_3}{R_3+R_4}-\frac{R_2}{R_1+R_2}\right).
+\end{equation}
+Esa señal, del orden de milivoltios, se amplifica y digitaliza en el HX711, un convertidor sigma-delta de 24~bits con amplificador de ganancia programable \citep{hx711}. El peso se obtiene con una calibración lineal: $m = (C - C_{tara})/k$, donde $C$ son las cuentas del convertidor, $C_{tara}$ las cuentas con la plataforma vacía y $k$ el factor en cuentas por kilogramo.
+
+\subsection{Vibración: acelerómetro MEMS capacitivo}
+El ADXL345 contiene una masa de prueba de silicio suspendida por resortes micromecanizados. Una aceleración desplaza la masa y modifica la capacidad entre electrodos fijos y móviles; el chip convierte esa variación en aceleración en tres ejes \citep{adxl345}. En reposo mide la aceleración de la gravedad (9,81~m/s\textsuperscript{2}), por lo que la magnitud del vector permite detectar golpes, manipulación o vibraciones anómalas de la estructura.
+
+\subsection{Sonido: micrófono MEMS digital}
+El INMP441 es un micrófono MEMS en el que la presión acústica desplaza una membrana que forma un condensador con una placa fija. Un preamplificador y un modulador sigma-delta internos entregan la señal ya digitalizada con 24~bits por el bus I\textsuperscript{2}S \citep{inmp441}. La actividad de la colonia genera un zumbido con energía concentrada aproximadamente entre 100 y 700~Hz; diversos trabajos asocian cambios en ese espectro con estados como la enjambrazón o la orfandad \citep{ferrari2008}. En el firmware se calcula el valor eficaz (RMS) por ventanas:
+\begin{equation}
+x_{RMS} = \sqrt{\frac{1}{N}\sum_{n=1}^{N}\left(x[n]-\bar{x}\right)^2}.
+\end{equation}
+
+\subsection{Intensidad de señal inalámbrica}
+El indicador RSSI (\emph{Received Signal Strength Indicator}) expresa en dBm la potencia recibida del punto de acceso. Se registra para diagnosticar la calidad del enlace: valores por debajo de unos $-75$~dBm suelen asociarse a reintentos y cortes.
+
+\section{Protocolos de comunicación, arquitectura IoT y algoritmos}
+\subsection{Buses de los sensores}
+\begin{itemize}
+  \item \textbf{I\textsuperscript{2}C:} bus serie síncrono de dos líneas (SDA y SCL) con direccionamiento de 7~bits. Se usan dos buses independientes porque los dos SHT31 comparten la misma familia de direcciones (0x44/0x45); el ADXL345 (0x53) comparte el primer bus con el SHT31 de cría. La frecuencia configurada es de 400~kHz.
+  \item \textbf{I\textsuperscript{2}S:} bus serie para audio digital con reloj de bit (BCLK), selección de palabra (WS) y datos (SD). Los dos INMP441 comparten las tres líneas: el pin L/R de cada micrófono determina si transmite en el canal izquierdo o en el derecho, y el ESP32-S3 los lee como un flujo estéreo de 16~kHz.
+  \item \textbf{Interfaz del HX711:} protocolo serie de dos hilos propio del fabricante. Cuando DOUT pasa a nivel bajo, el microcontrolador genera 24 pulsos en PD\_SCK para leer el dato y 1 a 3 pulsos adicionales para seleccionar canal y ganancia (27 pulsos en total para el canal A con ganancia 64) \citep{hx711}.
+\end{itemize}
+
+\subsection{Arquitectura IoT y comunicación con la nube}
+El sistema sigue la arquitectura clásica de tres capas: \emph{percepción} (sensores y ESP32-S3), \emph{red} (Wi-Fi 802.11 b/g/n de 2,4~GHz e Internet) y \emph{aplicación} (backend en la nube y aplicación móvil). Los protocolos empleados son:
+\begin{itemize}
+  \item \textbf{HTTPS (HTTP sobre TLS):} el ESP32-S3 publica cada lectura con una petición POST cifrada; verifica el certificado del servidor contra la autoridad raíz GTS Root R4 y se autentica con una capacidad de escritura propia del dispositivo, que el servidor compara contra su hash SHA-256.
+  \item \textbf{WebSocket seguro (WSS):} la aplicación mantiene una conexión persistente con la función \texttt{bee-live}, que envía una instantánea inicial y luego cada lectura nueva, sin necesidad de consultas periódicas.
+  \item \textbf{Supabase:} plataforma sobre PostgreSQL con funciones de servidor (\emph{Edge Functions}) en Deno, seguridad a nivel de fila (RLS) y difusión de cambios en tiempo real (\emph{Realtime}) \citep{supabase}.
+  \item \textbf{NTP:} sincroniza el reloj del ESP32-S3 para marcar cada muestra con la fecha y hora UTC.
+  \item \textbf{JSON:} formato de intercambio, con un contrato versionado (\texttt{schema\_version = 1}) que el servidor valida campo por campo.
+\end{itemize}
+
+\subsection{Algoritmos empleados}
+\begin{itemize}
+  \item \textbf{Filtro bloqueador de continua (DC blocker)} en el firmware, para eliminar el desplazamiento de continua de los micrófonos:
+  \begin{equation}
+  y[n] = x[n] - x[n-1] + R\,y[n-1],\qquad R=0{,}995 ,
+  \end{equation}
+  con una frecuencia de corte cercana a 13~Hz a 16~kHz de muestreo.
+  \item \textbf{Filtros IIR bicuadráticos} (pasaaltos de 60~Hz, pasabajos de 4.º orden a 3,6~kHz y filtros de muesca), diseñados con las ecuaciones de \citet{rbj}, para reducir interferencias en el audio escuchado:
+  \begin{equation}
+  y[n]=b_0x[n]+b_1x[n-1]+b_2x[n-2]-a_1y[n-1]-a_2y[n-2].
+  \end{equation}
+  \item \textbf{Algoritmo de Goertzel}, que calcula la energía en frecuencias puntuales (50/60~Hz y sus armónicos) para decidir si existe zumbido de la red eléctrica antes de activar las muescas.
+  \item \textbf{Codificación IMA-ADPCM} de 4~bits por muestra \citep{ima1992}, que codifica la diferencia entre cada muestra y una predicción con un paso adaptativo; reduce el audio de 16 a 4~bits por muestra para su transmisión por Internet.
+  \item \textbf{Promediado por bloques} de diez lecturas del HX711, con detección de saturación (valores extremos $\pm 2^{23}$) antes de calcular el peso.
+\end{itemize}
+
+% =============================================================================
+\chapter{Diseño preliminar}
+% =============================================================================
+\section{Diagrama de bloques funcional}
+La figura~\ref{fig:bloques} resume la solución diseñada antes de la construcción. Las entradas son los siete sensores; el procesamiento se realiza en el ESP32-S3; la comunicación se hace por Wi-Fi hacia Internet; y las salidas son informativas: la aplicación Android y el monitor serie de diagnóstico. El prototipo no incluye actuadores, porque su propósito es observar la colonia sin intervenir en ella. La alimentación se obtiene de una fuente USB de 5~V; el regulador de la placa entrega 3,3~V a todos los sensores.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\small, node distance=4mm,
+  sensor/.style={draw=honey,fill=honey!8,rounded corners=2pt,minimum width=3.4cm,minimum height=8mm,align=center},
+  proc/.style={draw=unajnavy,fill=unajnavy!6,rounded corners=3pt,align=flush left,inner sep=6pt},
+  com/.style={draw=teal,fill=teal!8,rounded corners=3pt,align=center,minimum width=3.0cm,minimum height=10mm},
+  outb/.style={draw=gray!70,fill=gray!8,rounded corners=3pt,align=center,minimum width=3.0cm,minimum height=10mm},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+  % Entradas
+  \node[sensor] (s1) {SHT31 cría\\{\scriptsize T, HR · I\textsuperscript{2}C 0}};
+  \node[sensor,below=of s1] (s2) {SHT31 alza\\{\scriptsize T, HR · I\textsuperscript{2}C 1}};
+  \node[sensor,below=of s2] (s3) {ADXL345\\{\scriptsize vibración · I\textsuperscript{2}C 0}};
+  \node[sensor,below=of s3] (s4) {4 celdas 50 kg + HX711\\{\scriptsize peso · serie 2 hilos}};
+  \node[sensor,below=of s4] (s5) {2 × INMP441\\{\scriptsize sonido estéreo · I\textsuperscript{2}S}};
+  \node[font=\bfseries,above=2mm of s1] {ENTRADAS};
+  % Procesamiento
+  \node[proc,right=12mm of s3,minimum height=7.2cm,text width=4.6cm] (esp) {%
+    \textbf{ESP32-S3-WROOM-1 N16R8}\\[2pt]
+    \scriptsize • Lectura de sensores cada 2 s\\
+    \scriptsize • Audio I\textsuperscript{2}S 16 kHz: filtro DC, RMS\\
+    \scriptsize • Paquete JSON v1 + estado de sensores\\
+    \scriptsize • Calibración del peso en NVS\\
+    \scriptsize • Registro cada 120 s en búfer PSRAM\\
+    \scriptsize • Codificación IMA-ADPCM del audio\\
+    \scriptsize • FreeRTOS: tareas de red y de audio\\
+    \scriptsize • Servidor TCP de audio en LAN (8080)};
+  \node[font=\bfseries,above=2mm of esp] {PROCESAMIENTO};
+  % Comunicaciones
+  \node[com,right=12mm of esp.north east,anchor=north west,yshift=-6mm] (wifi) {Wi-Fi 2,4 GHz\\{\scriptsize HTTPS/TLS · NTP}};
+  \node[com,below=8mm of wifi] (cloud) {Supabase\\{\scriptsize Edge Functions · PostgreSQL}\\{\scriptsize Realtime · RLS}};
+  \node[com,below=8mm of cloud] (wss) {WebSocket seguro\\{\scriptsize WSS · tiempo real}};
+  \node[font=\bfseries,above=2mm of wifi] {COMUNICACIONES};
+  % Salidas
+  \node[outb,right=10mm of wss] (app) {Aplicación Android\\{\scriptsize panel, historial,}\\{\scriptsize alertas, audio}};
+  \node[outb,below=16mm of app] (serial) {Monitor serie\\{\scriptsize diagnóstico y}\\{\scriptsize calibración (USB)}};
+  \node[font=\bfseries,above=2mm of app] {SALIDAS};
+  % Alimentación
+  \node[draw=red!60,fill=red!5,rounded corners=3pt,align=center,below=6mm of esp,minimum width=4.6cm] (pwr) {\textbf{Alimentación}\\{\scriptsize USB 5 V → regulador 3,3 V de la placa}\\{\scriptsize → rieles 3V3/GND de los sensores}};
+  \foreach \s in {s1,s2,s3,s4,s5} \draw[arr] (\s.east) -- (\s.east -| esp.west);
+  \draw[arr] (esp.east |- wifi) -- (wifi.west);
+  \draw[arr] (wifi) -- (cloud);
+  \draw[arr] (cloud) -- (wss);
+  \draw[arr] (wss) -- (app);
+  \draw[arr,dashed] ($(esp.south east)+(0,0.3)$) -| (serial.north);
+  \draw[arr,red!60] (pwr) -- (esp);
+\end{tikzpicture}}
+\caption{Diagrama de bloques funcional del sistema APIVANCE.}
+\label{fig:bloques}
+\end{figure}
+
+\section{Arquitectura de software y flujo de datos}
+El software se distribuye en tres capas: el firmware del ESP32-S3 (C++ con el marco Arduino sobre FreeRTOS, compilado con PlatformIO), el backend en Supabase (funciones en TypeScript/Deno y SQL) y la aplicación Android (Kotlin y Jetpack Compose). La figura~\ref{fig:flujo} muestra cómo viaja la información desde el sensor hasta el usuario por tres caminos.
+
+\begin{enumerate}
+  \item \textbf{Tiempo real.} Cada 2~s el firmware lee los sensores y forma un paquete JSON que identifica el dispositivo, el arranque (\texttt{boot\_id}), la secuencia, la fecha UTC de muestreo y los valores con su estado (\texttt{ok}, \texttt{timeout}, \texttt{saturated}, etc.). La función \texttt{bee-ingest} valida la capacidad del dispositivo y el contrato de datos, y actualiza la tabla \texttt{bee\_latest\_readings}. El cambio se difunde por Supabase Realtime a la función \texttt{bee-live}, que lo reenvía por WSS a la aplicación.
+  \item \textbf{Histórico.} Cuando el reloj UTC cruza un múltiplo del intervalo de registro (120~s por defecto), el firmware copia el paquete completo a un búfer circular de 1440 posiciones en PSRAM. Una tarea de red sube los registros pendientes por lotes de hasta ocho a la función \texttt{bee-history}, que los valida y los inserta en \texttt{bee\_reading\_history}. La clave primaria (dispositivo, arranque, secuencia) hace que un reintento no genere duplicados. La aplicación consulta esta tabla con series agregadas, estadísticos y páginas de registros.
+  \item \textbf{Audio bajo demanda.} Cuando un usuario pulsa «escuchar», la aplicación envía \texttt{audio\_listen} por el WSS; \texttt{bee-live} renueva un plazo de solicitud en la base de datos y \texttt{bee-ingest} lo comunica al ESP32-S3 en su respuesta. Solo entonces el dispositivo comprime bloques de 1~s de audio estéreo con IMA-ADPCM y los envía a \texttt{bee-audio}, que los retransmite por un canal privado de Realtime hasta la aplicación. En la misma red local, la aplicación se conecta directamente al ESP32-S3 por TCP (puerto 8080).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small,
+  box/.style={draw,rounded corners=3pt,align=center,minimum height=12mm,minimum width=2.6cm,fill=white},
+  dev/.style={box,draw=honey,fill=honey!8},
+  fn/.style={box,draw=teal,fill=teal!8},
+  db/.style={box,draw=unajnavy,fill=unajnavy!6},
+  app/.style={box,draw=gray!70,fill=gray!8},
+  arr/.style={-{Stealth[length=2.2mm]},thick},
+  lab/.style={font=\scriptsize,midway,above=1pt}]
+  % Fila 1: tiempo real
+  \node[dev] (a1) at (0,0) {ESP32-S3\\{\scriptsize lectura cada 2 s}};
+  \node[fn] (b1) at (4.9,0) {bee-ingest\\{\scriptsize validación + token}};
+  \node[db] (c1) at (9.8,0) {bee\_latest\_readings\\{\scriptsize + Realtime}};
+  \node[fn] (d1) at (14.7,0) {bee-live\\{\scriptsize WSS}};
+  \node[app] (e1) at (19.6,0) {Aplicación\\{\scriptsize panel en vivo}};
+  \draw[arr] (a1) -- node[lab]{HTTPS POST} (b1);
+  \draw[arr] (b1) -- node[lab]{RPC} (c1);
+  \draw[arr] (c1) -- node[lab]{cambios} (d1);
+  \draw[arr] (d1) -- node[lab]{snapshot/telemetry} (e1);
+  % Fila 2: histórico
+  \node[dev] (a2) at (0,-2.4) {Búfer PSRAM\\{\scriptsize 1 muestra / 120 s}};
+  \node[fn] (b2) at (4.9,-2.4) {bee-history\\{\scriptsize POST por lotes}};
+  \node[db] (c2) at (9.8,-2.4) {bee\_reading\_history\\{\scriptsize clave sin duplicados}};
+  \node[fn] (d2) at (14.7,-2.4) {bee-history\\{\scriptsize series, stats, rows}};
+  \node[app] (e2) at (19.6,-2.4) {Aplicación\\{\scriptsize historial y análisis}};
+  \draw[arr] (a2) -- node[lab]{lotes ≤ 8} (b2);
+  \draw[arr] (b2) -- node[lab]{INSERT} (c2);
+  \draw[arr] (c2) -- node[lab]{SQL agregada} (d2);
+  \draw[arr] (e2) -- node[lab]{GET} (d2);
+  \draw[arr,dashed] (a1) -- node[font=\scriptsize,left,align=right]{copia al cruzar\\el intervalo} (a2);
+  % Fila 3: audio
+  \node[app] (e3) at (19.6,-4.8) {Aplicación\\{\scriptsize estetoscopio}};
+  \node[fn] (d3) at (14.7,-4.8) {bee-live\\{\scriptsize audio\_listen}};
+  \node[db] (c3) at (9.8,-4.8) {Realtime privado\\{\scriptsize bee-audio:<id>}};
+  \node[fn] (b3) at (4.9,-4.8) {bee-audio\\{\scriptsize bloques ADPCM}};
+  \node[dev] (a3) at (0,-4.8) {Tarea de audio\\{\scriptsize I\textsuperscript{2}S 16 kHz}};
+  \draw[arr] (a3) -- node[lab]{1 s / 16 kB} (b3);
+  \draw[arr] (b3) -- node[lab]{broadcast} (c3);
+  \draw[arr] (c3) -- node[lab]{suscripción} (d3);
+  \draw[arr] (d3) -- node[lab]{WSS} (e3);
+  \draw[arr,dotted] (a3.south) -- ++(0,-0.7) -| node[font=\scriptsize,pos=0.25,below]{TCP 8080 directo en la red local ($\approx$50 ms)} (e3.south);
+\end{tikzpicture}}
+\caption{Arquitectura de software y flujo de datos desde el sensor hasta el usuario.}
+\label{fig:flujo}
+\end{figure}
+
+% =============================================================================
+\chapter{Selección y descripción de componentes}
+% =============================================================================
+Los componentes se eligieron por su compatibilidad con 3,3~V, su interfaz digital, su disponibilidad en el mercado local y la existencia de hojas de datos y bibliotecas maduras. La tabla~\ref{tab:componentes} resume sus especificaciones eléctricas principales según sus hojas de datos.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Especificaciones eléctricas principales de los componentes (según hojas de datos).}
+\label{tab:componentes}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{2.6cm} L >{\raggedright\arraybackslash}p{2.0cm}}
+\toprule
+\textbf{Componente} & \textbf{Voltaje} & \textbf{Consumo} & \textbf{Rango y resolución} & \textbf{Interfaz} \\
+\midrule
+ESP32-S3-WROOM-1 N16R8 & 3,0–3,6 V (USB 5 V en la placa) & ≈95 mA en recepción Wi-Fi; picos de ≈355 mA en transmisión 802.11b & Xtensa LX7 de 2 núcleos hasta 240 MHz; 512 KB SRAM; 16 MB flash; 8 MB PSRAM octal & Wi-Fi 2,4 GHz, BLE 5, I\textsuperscript{2}C, I\textsuperscript{2}S, USB \\
+SHT31 (×2) & 2,15–5,5 V & ≈0,6 mA midiendo; 0,2 µA en reposo & HR 0–100 \% (±2 \%); T −40 a 125 °C (±0,3 °C); resolución 0,01 \%HR / 0,015 °C & I\textsuperscript{2}C hasta 1 MHz (0x44/0x45) \\
+ADXL345 (GY-291) & 2,0–3,6 V & 23–140 µA según la tasa de datos & ±2/4/8/16 g; hasta 13 bits (4 mg/LSB); salida hasta 3200 Hz (100 Hz usados) & I\textsuperscript{2}C (0x53) / SPI \\
+INMP441 (×2) & 1,8–3,3 V & 1,4 mA & 60 Hz–15 kHz; SNR 61 dBA; sensibilidad −26 dBFS a 94 dB SPL; 24 bits & I\textsuperscript{2}S \\
+HX711 & 2,6–5,5 V & <1,5 mA; <1 µA en reposo & ADC sigma-delta de 24 bits; ganancia 128/64 (canal A); 10 u 80 muestras/s & Serie de 2 hilos (DOUT, PD\_SCK) \\
+Celdas de carga (×4) & Excitación desde el HX711 (3,3 V) & — & 50 kg nominales cada una (200 kg distribuidos); medio puente de 3 hilos & Analógica (puente de Wheatstone) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Microcontrolador ESP32-S3-WROOM-1 N16R8}
+Se eligió frente al ESP32 clásico y al ESP8266 por tres razones: la PSRAM de 8~MB permite almacenar 48~h de muestras históricas y los bloques de audio sin agotar la RAM interna que necesita la pila TLS; su doble núcleo permite dedicar un núcleo a la adquisición de audio y otro a la red; y su controlador I\textsuperscript{2}S admite la captura estéreo de los dos micrófonos. La placa de desarrollo incluye el regulador de 3,3~V y el puerto USB por el que se alimenta, se programa y se consulta el monitor serie \citep{esp32s3}.
+
+\section{Sensores de temperatura y humedad SHT31}
+Su exactitud (±0,3~°C y ±2~\%HR) es suficiente para seguir la termorregulación de la cría, y su interfaz I\textsuperscript{2}C digital evita errores de cableado analógico. Se colocan dos unidades: una en la cámara de cría y otra en el alza. Como ambas usan la misma familia de direcciones, cada una se conectó a un bus I\textsuperscript{2}C distinto: la de cría responde en 0x45 (detectada físicamente en el bus~0) y la del alza en 0x44 (bus~1) \citep{sht3x}.
+
+\section{Acelerómetro ADXL345}
+Mide en tres ejes con resolución de 4~mg por LSB y bajo consumo. Se configuró en el rango de ±4~g a 100~Hz, adecuado para registrar golpes y vibraciones de la estructura; comparte el bus I\textsuperscript{2}C de la cría con dirección 0x53 (SDO a GND y CS a 3,3~V para modo I\textsuperscript{2}C) \citep{adxl345}.
+
+\section{Micrófonos INMP441}
+Se eligieron micrófonos digitales en lugar de analógicos porque entregan la señal ya convertida a 24~bits, con lo que se evita el ruido que inducirían cables largos en una señal analógica. Su respuesta de 60~Hz a 15~kHz cubre la banda principal del zumbido de la colonia. Un micrófono escucha el interior (canal izquierdo, L/R a GND) y otro la piquera (canal derecho, L/R a 3,3~V) \citep{inmp441}.
+
+\section{Celdas de carga y convertidor HX711}
+Cuatro celdas de medio puente de 50~kg, colocadas bajo las esquinas de la plataforma, forman un puente completo cuya salida digitaliza el HX711 con 24~bits. El firmware usa el canal A con ganancia 64. El HX711 se alimenta a 3,3~V desde el riel del ESP32-S3 para que su salida DOUT sea compatible con los GPIO \citep{hx711}.
+
+\section{Comunicación y etapa de potencia}
+El módulo Wi-Fi integrado en el ESP32-S3 resuelve la comunicación sin módulos adicionales. No se incluyen actuadores ni etapa de potencia para cargas: toda la alimentación procede de una fuente USB de 5~V, y el regulador de la placa suministra 3,3~V a los sensores a través de los rieles de la protoboard. El consumo de los sensores es pequeño (pocos miliamperios en conjunto) frente al del ESP32-S3, cuyos picos de transmisión Wi-Fi determinan el dimensionamiento de la fuente.
+
+% =============================================================================
+\chapter{Diseño del diagrama esquemático del circuito}
+% =============================================================================
+El diagrama esquemático se elaboró con TikZ a partir del mapa de conexiones verificado en el montaje (archivo \texttt{CONEXIONES.md} y \texttt{include/board\_config.h} del proyecto). La figura~\ref{fig:esquematico} muestra todas las conexiones entre el ESP32-S3 y los módulos; las alimentaciones se indican con etiquetas de red (3V3 y GND) para conservar la legibilidad. La figura~\ref{fig:puente} detalla el puente formado por las cuatro celdas de carga, y la tabla~\ref{tab:pines} resume la asignación de pines.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,
+  mod/.style={draw,thick,fill=white,rounded corners=1pt},
+  wire/.style={thick},
+  dot/.style={circle,fill,inner sep=1.1pt},
+  pwr/.style={font=\scriptsize\bfseries,text=red!70!black},
+  gnd/.style={font=\scriptsize\bfseries,text=black}]
+  % ---------- ESP32-S3
+  \draw[mod,fill=unajnavy!5] (-1.8,-4.4) rectangle (1.8,4.4);
+  \node[font=\small\bfseries,align=center] at (0,0.5) {ESP32-S3\\N16R8};
+  \node[align=center] at (0,-3.85) {WROOM-1 · DevKitC-1\\(44 pines)};
+  % pines izquierda
+  \foreach \y/\t in {3.6/3V3, 3.1/GND, 2.0/GPIO8 (SDA0), 1.5/GPIO9 (SCL0), -2.5/GPIO10 (SDA1), -3.0/GPIO11 (SCL1)}
+    {\node[anchor=west] at (-1.75,\y) {\t}; \draw[wire] (-1.8,\y) -- (-2.0,\y);}
+  % pines derecha
+  \foreach \y/\t in {3.0/GPIO4 (DT), 2.5/GPIO5 (SCK), -0.5/GPIO16 (BCLK), -1.0/GPIO17 (WS), -1.5/GPIO6 (SD)}
+    {\node[anchor=east] at (1.75,\y) {\t}; \draw[wire] (1.8,\y) -- (2.0,\y);}
+  \node[pwr,anchor=east] at (-2.0,3.6) {3V3 →};
+  \node[gnd,anchor=east] at (-2.0,3.1) {GND →};
+  \draw[wire] (0,-4.4) -- (0,-5.0) node[below,align=center] {USB-C (UART/COM): 5 V de la fuente,\\programación y monitor serie};
+  % ---------- SHT31 A (cría)
+  \draw[mod,fill=honey!8] (-8.8,2.0) rectangle (-5.2,4.2);
+  \node[font=\bfseries,align=center] at (-7.9,3.1) {SHT31 A\\cría\\0x45};
+  \foreach \y/\t in {3.85/VIN,3.4/GND,2.95/SDA,2.5/SCL} {\node[anchor=east] at (-5.25,\y) {\t};}
+  \draw[wire] (-5.2,3.85) -- (-4.6,3.85) node[pwr,right] {3V3};
+  \draw[wire] (-5.2,3.4) -- (-4.6,3.4) node[gnd,right] {GND};
+  % ---------- ADXL345
+  \draw[mod,fill=honey!8] (-8.8,-1.5) rectangle (-5.2,1.0);
+  \node[font=\bfseries,align=center] at (-7.9,-0.25) {ADXL345\\GY-291\\0x53};
+  \foreach \y/\t in {0.75/VCC,0.4/GND,0.05/CS,-0.3/SDO,-0.75/SDA,-1.15/SCL} {\node[anchor=east] at (-5.25,\y) {\t};}
+  \draw[wire] (-5.2,0.75) -- (-4.6,0.75) node[pwr,right] {3V3};
+  \draw[wire] (-5.2,0.4) -- (-4.6,0.4) node[gnd,right] {GND};
+  \draw[wire] (-5.2,0.05) -- (-4.6,0.05) node[pwr,right] {3V3};
+  \draw[wire] (-5.2,-0.3) -- (-4.6,-0.3) node[gnd,right] {GND};
+  % ---------- SHT31 B (alza)
+  \draw[mod,fill=honey!8] (-8.8,-4.3) rectangle (-5.2,-2.1);
+  \node[font=\bfseries,align=center] at (-7.9,-3.2) {SHT31 B\\alza\\0x44};
+  \foreach \y/\t in {-2.5/SDA,-3.0/SCL,-3.45/VIN,-3.9/GND} {\node[anchor=east] at (-5.25,\y) {\t};}
+  \draw[wire] (-5.2,-3.45) -- (-4.6,-3.45) node[pwr,right] {3V3};
+  \draw[wire] (-5.2,-3.9) -- (-4.6,-3.9) node[gnd,right] {GND};
+  % ---------- Bus I2C 0
+  \draw[wire,blue!60!black] (-5.2,2.95) -- (-3.5,2.95) -- (-3.5,2.0) -- (-2.0,2.0);
+  \draw[wire,blue!60!black] (-5.2,-0.75) -- (-3.5,-0.75) -- (-3.5,2.0);
+  \node[dot,blue!60!black] at (-3.5,2.0) {};
+  \draw[wire,green!45!black] (-5.2,2.5) -- (-3.0,2.5) -- (-3.0,1.5) -- (-2.0,1.5);
+  \draw[wire,green!45!black] (-5.2,-1.15) -- (-3.0,-1.15) -- (-3.0,1.5);
+  \node[dot,green!45!black] at (-3.0,1.5) {};
+  \node[blue!60!black,rotate=90] at (-3.72,1.3) {SDA0};
+  \node[green!45!black,rotate=90] at (-2.78,0.6) {SCL0};
+  % ---------- Bus I2C 1
+  \draw[wire,blue!60!black] (-5.2,-2.5) -- (-2.0,-2.5);
+  \draw[wire,green!45!black] (-5.2,-3.0) -- (-2.0,-3.0);
+  % ---------- HX711
+  \draw[mod,fill=teal!8] (5.2,1.6) rectangle (9.4,4.2);
+  \node[font=\bfseries,align=center] at (8.0,2.9) {HX711\\A64};
+  \foreach \y/\t in {3.9/VCC,3.5/GND,3.0/DT,2.5/SCK} {\node[anchor=west] at (5.25,\y) {\t};}
+  \draw[wire] (2.0,3.0) -- (5.2,3.0);
+  \draw[wire] (2.0,2.5) -- (5.2,2.5);
+  \draw[wire] (5.2,3.9) -- (4.6,3.9) node[pwr,left] {3V3};
+  \draw[wire] (5.2,3.5) -- (4.6,3.5) node[gnd,left] {GND};
+  \node[align=center] at (7.0,1.1) {E+, E−, A+, A− → puente\\de 4 celdas (Fig.~\ref{fig:puente})};
+  % ---------- INMP441 A
+  \draw[mod,fill=teal!8] (5.2,-2.3) rectangle (9.4,0.2);
+  \node[font=\bfseries,align=center] at (8.1,-0.85) {INMP441 A\\interior\\canal izq.};
+  \foreach \y/\t in {-0.5/SCK,-1.0/WS,-1.5/SD} {\node[anchor=west] at (5.25,\y) {\t};}
+  \node[anchor=west,align=left,font=\tiny] at (5.25,-2.05) {VDD 3V3 · GND · L/R→GND};
+  % ---------- INMP441 B
+  \draw[mod,fill=teal!8] (5.2,-4.9) rectangle (9.4,-2.55);
+  \node[font=\bfseries,align=center] at (8.1,-3.45) {INMP441 B\\piquera\\canal der.};
+  \foreach \y/\t in {-2.9/SCK,-3.4/WS,-3.9/SD} {\node[anchor=west] at (5.25,\y) {\t};}
+  \node[anchor=west,align=left,font=\tiny] at (5.25,-4.65) {VDD 3V3 · GND · L/R→3V3};
+  % ---------- Bus I2S
+  \draw[wire,orange!80!black] (2.0,-0.5) -- (5.2,-0.5);  \draw[wire,orange!80!black] (3.0,-0.5) -- (3.0,-2.9) -- (5.2,-2.9); \node[dot,orange!80!black] at (3.0,-0.5) {};
+  \draw[wire,violet] (2.0,-1.0) -- (5.2,-1.0);  \draw[wire,violet] (3.6,-1.0) -- (3.6,-3.4) -- (5.2,-3.4); \node[dot,violet] at (3.6,-1.0) {};
+  \draw[wire,red!60!black] (2.0,-1.5) -- (5.2,-1.5);  \draw[wire,red!60!black] (4.2,-1.5) -- (4.2,-3.9) -- (5.2,-3.9); \node[dot,red!60!black] at (4.2,-1.5) {};
+  \node[orange!80!black] at (2.5,-0.25) {BCLK};
+  \node[violet] at (2.5,-0.78) {WS};
+  \node[red!60!black] at (2.5,-1.28) {SD};
+  \draw[wire,red!60!black] (4.2,-3.9) -- (4.2,-4.9) node[below] {100 kΩ a GND*};
+\end{tikzpicture}}
+\caption[Diagrama esquemático de conexiones del ESP32-S3 con los sensores.]{Diagrama esquemático de conexiones del ESP32-S3 con los sensores. *Resistencia de descarga de SD recomendada si los módulos INMP441 no la incluyen.}
+\label{fig:esquematico}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,
+  cell/.style={draw,thick,minimum width=1.9cm,minimum height=1.1cm,fill=gray!8,align=center,rounded corners=2pt},
+  rw/.style={very thick,red!75!black}, bw/.style={very thick,black}, yw/.style={very thick,yellow!70!orange}]
+  \node[cell] (S1) at (0,3) {S1\\{\scriptsize frente izq.}};
+  \node[cell] (S2) at (5,3) {S2\\{\scriptsize frente der.}};
+  \node[cell] (S3) at (5,0) {S3\\{\scriptsize posterior der.}};
+  \node[cell] (S4) at (0,0) {S4\\{\scriptsize posterior izq.}};
+  \draw[rw] (S1.east) ++(0,0.25) -- node[above,font=\scriptsize]{rojo S1 – rojo S2} ($(S2.west)+(0,0.25)$);
+  \draw[rw] (S3.west) ++(0,-0.25) -- node[below,font=\scriptsize]{rojo S3 – rojo S4} ($(S4.east)+(0,-0.25)$);
+  \draw[bw] (S2.south) ++(-0.3,0) -- node[left,font=\scriptsize,align=right]{negro S2\\– negro S3} ($(S3.north)+(-0.3,0)$);
+  \draw[bw] (S4.north) ++(0.3,0) -- node[right,font=\scriptsize,align=left]{negro S4\\– negro S1} ($(S1.south)+(0.3,0)$);
+  \node[draw,thick,fill=teal!8,minimum width=2.2cm,minimum height=3.2cm,align=center] (H) at (9.5,1.5) {\textbf{HX711}};
+  \foreach \n/\y in {E+/2.6, A+/1.9, E−/1.1, A−/0.4} {\node[anchor=west,font=\scriptsize] at (8.4,\y) {\n};}
+  \draw[yw] (S1.north) -- ++(0,0.5) -| (7.6,2.6) -- (8.4,2.6);
+  \draw[yw] (S2.east) -- (7.2,3) |- (8.4,1.9);
+  \draw[yw] (S3.east) -- (7.2,0) |- (8.4,1.1);
+  \draw[yw] (S4.south) -- ++(0,-0.5) -| (7.6,0.4) -- (8.4,0.4);
+  \node[font=\scriptsize,align=left,anchor=north west] at (-1,-1.2) {Cable amarillo (central) de cada celda al HX711: S1→E+, S2→A+, S3→E−, S4→A−. B+ y B− libres.};
+\end{tikzpicture}
+\caption{Puente de Wheatstone formado por las cuatro celdas de carga y su conexión al HX711.}
+\label{fig:puente}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Asignación de pines del ESP32-S3.}
+\label{tab:pines}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{3.4cm} L}
+\toprule
+\textbf{GPIO} & \textbf{Señal} & \textbf{Destino} \\
+\midrule
+8 & SDA bus I\textsuperscript{2}C 0 & SHT31 de cría (0x45) y ADXL345 (0x53) \\
+9 & SCL bus I\textsuperscript{2}C 0 & SHT31 de cría y ADXL345 \\
+10 & SDA bus I\textsuperscript{2}C 1 & SHT31 del alza (0x44) \\
+11 & SCL bus I\textsuperscript{2}C 1 & SHT31 del alza \\
+4 & DOUT & HX711 \\
+5 & PD\_SCK & HX711 \\
+16 & BCLK (I\textsuperscript{2}S) & Ambos INMP441 \\
+17 & WS (I\textsuperscript{2}S) & Ambos INMP441 \\
+6 & SD (I\textsuperscript{2}S) & Ambos INMP441 (salida compartida por canal) \\
+3V3 / GND & Alimentación & Rieles de la protoboard para todos los módulos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\chapter{Estimación de presupuesto}\label{cap:presupuesto}
+% =============================================================================
+El grupo no registró los montos pagados por cada componente; por ello, la tabla~\ref{tab:presupuesto} presenta \textbf{precios referenciales de mercado} consultados en línea el 24 de noviembre de 2026. Los precios en dólares se convirtieron con el tipo de cambio de S/~3,40 por dólar, redondeado a partir de la referencia oficial SBS del 13 de noviembre de 2026 (S/~3,401 compra y S/~3,407 venta). Los precios de importadores pueden no incluir envío ni impuestos.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Presupuesto referencial del prototipo (soles).}
+\label{tab:presupuesto}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.6cm} >{\centering\arraybackslash}p{0.9cm} >{\raggedleft\arraybackslash}p{1.6cm} >{\raggedleft\arraybackslash}p{1.6cm} L}
+\toprule
+\textbf{Componente} & \textbf{Cant.} & \textbf{C. unit.} & \textbf{C. total} & \textbf{Fuente del precio} \\
+\midrule
+Placa ESP32-S3-DevKitC N16R8 & 1 & 45,97 & 45,97 & Think Robotics: USD 13,52 \\
+Módulo SHT31 & 2 & 77,46 & 154,92 & Mouser Perú, DFRobot SEN0385 (versión para exterior) \\
+Micrófono INMP441 & 2 & 16,87 & 33,73 & Tiendamia Perú: paquete de 2 a S/ 33,73 \\
+Acelerómetro ADXL345 GY-291 & 1 & 23,68 & 23,68 & Tiendamia Perú \\
+Kit 4 celdas de carga 50 kg + HX711 & 1 & 51,65 & 51,65 & eBay: USD 15,19 \\
+Kit protoboard 830 puntos y cables Dupont & 1 & 72,88 & 72,88 & Shein Perú (kit de 538 piezas) \\
+\midrule
+\multicolumn{3}{r}{\textbf{Costo total referencial}} & \textbf{382,83} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+No se cotizaron el cable USB-C, la fuente de 5~V, la caja ni la base de madera de la plataforma, que el grupo aportó con materiales propios. El precio del SHT31 corresponde a una versión encapsulada para exterior, por lo que actúa como cota superior: los módulos genéricos de cuatro pines usados en el montaje suelen costar menos. Los servicios de software (Supabase en plan gratuito, PlatformIO y Android Studio) no tuvieron costo en la etapa experimental.
+
+% =============================================================================
+\chapter{Implementación y simulación}
+% =============================================================================
+\section{Ensamblaje físico}
+El montaje se realizó en dos etapas. Primero se armó y verificó el circuito en banco, en una protoboard, siguiendo el mapa de conexiones de la tabla~\ref{tab:pines}: se conectaron los rieles de 3,3~V y GND, los dos buses I\textsuperscript{2}C, el bus I\textsuperscript{2}S compartido y el HX711. En el puente de celdas se identificó el cable central (amarillo) de cada celda midiendo divisores de tensión cercanos a 1,63~V al excitar los extremos a 3,3~V, y se corrigió un primer esquema que suponía el cable rojo como central.
+
+Después se trasladó el prototipo al apiario. Las figuras~\ref{fig:campo-inspeccion} a~\ref{fig:campo-celdas} documentan la inspección de la colonia, el montaje del sistema junto a la colmena y la instalación de las celdas de carga bajo la caja.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras/campo_00.jpg}\caption{Apicultores con equipo de protección junto a la colmena.}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras/campo_01.jpg}\caption{Extracción de un cuadro con abejas.}\end{subfigure}\\[4pt]
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras/campo_02.jpg}\caption{Revisión de un cuadro de cría.}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras/campo_03.jpg}\caption{Detalle del panal con abejas obreras.}\end{subfigure}
+\caption{Inspección de la colonia en el apiario antes de instalar el prototipo.}
+\label{fig:campo-inspeccion}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras/campo_04.jpg}\caption{Caja con la electrónica junto a la colmena abierta.}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras/campo_05.jpg}\caption{Conexión de los módulos y de las celdas de carga.}\end{subfigure}\\[4pt]
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras/campo_06.jpg}\caption{Protoboard con el ESP32-S3, el HX711 y el cableado de sensores.}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras/campo_07.jpg}\caption{Prototipo sobre la tapa de la colmena durante las pruebas.}\end{subfigure}
+\caption{Ensamblaje del prototipo en el apiario.}
+\label{fig:campo-montaje}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras/campo_08.jpg}\caption{Celdas de carga instaladas sobre la base, bajo la caja de la colmena.}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figuras/campo_09.jpg}\caption{Colmena abierta con el prototipo conectado al costado.}\end{subfigure}
+\caption{Instalación de la báscula de cuatro celdas y vista general del sistema en campo.}
+\label{fig:campo-celdas}
+\end{figure}
+
+La carga de la colmena debe transmitirse por la plataforma superior rígida a los cuatro apoyos de las celdas y de allí a la base; ningún otro punto debe tocar la superficie, para que todo el peso pase por los sensores. Los SHT31 se ubican uno en la cámara de cría y otro en el alza, protegidos de la humedad y el propóleo sin impedir el intercambio de aire; el ADXL345 se fija rígidamente a la estructura, y los micrófonos se protegen del viento y del agua sin taparlos herméticamente.
+
+\section{Lógica de programación}
+\subsection{Organización del firmware}
+El firmware está escrito en C++ con el marco Arduino para ESP32 (plataforma Espressif32 6.12) y se compila con PlatformIO. Emplea las bibliotecas Adafruit SHT31, Adafruit ADXL345 y ArduinoJson 7.4.3, además de los controladores I\textsuperscript{2}S, Wi-Fi, HTTPClient y WiFiClientSecure del núcleo. El trabajo se reparte en tareas de FreeRTOS:
+\begin{itemize}
+  \item \textbf{Bucle principal}: lee el clima, la aceleración y el peso cada 2~s, atiende comandos del monitor serie (tara, calibración, configuración Wi-Fi y estado) y construye el paquete de telemetría.
+  \item \textbf{Tarea de audio} (núcleo~1, prioridad~2): es el único consumidor del bus I\textsuperscript{2}S; aplica el filtro bloqueador de continua, calcula el RMS de cada canal cada 250~ms, sirve el audio por TCP en la red local y, cuando hay oyentes remotos, codifica bloques ADPCM.
+  \item \textbf{Tarea de red} (núcleo~0): gestiona la conexión Wi-Fi, la sincronización NTP, el envío HTTPS de la lectura más reciente y la subida por lotes del historial pendiente, con espera creciente ante fallos.
+  \item \textbf{Tarea de subida de audio} (núcleo~0): mantiene una conexión TLS persistente con \texttt{bee-audio} para no repetir el saludo TLS en cada bloque.
+\end{itemize}
+
+\subsection{Lectura del HX711 y cálculo del peso}
+La lectura del HX711 se implementó directamente según su hoja de datos: se espera a que DOUT baje, se leen 24~bits generando pulsos en SCK dentro de una sección crítica (para que una interrupción no alargue un pulso más de 50~µs, lo que apagaría el convertidor) y se añaden tres pulsos para fijar el canal A con ganancia 64. Cada lectura promedia diez muestras, registra el mínimo, el máximo y el rango, y marca el estado como \texttt{saturated} si aparece un extremo del convertidor. El peso se calcula con la tara y el factor guardados en la memoria NVS del ESP32-S3 en un registro versionado con suma de verificación FNV-1a, de modo que la calibración se conserva tras reiniciar (anexo~\ref{anx:codigo}).
+
+La calibración vigente es provisional: tara de $-46\,289$ cuentas y factor de $-373\,342{,}47$ cuentas/kg, obtenidos con un objeto de referencia de 0,511~kg nominales sin certificar. El signo negativo del factor corresponde al sentido observado al cargar y es válido.
+
+\subsection{Registro histórico tolerante a cortes de red}
+El firmware decide cuándo registrar comparando el número de intervalo del reloj UTC ($\lfloor t/T \rfloor$, con $T=120$~s por defecto). Así, las muestras quedan alineadas a múltiplos del intervalo (por ejemplo, 11:00:00, 11:02:00…), y se sigue registrando aunque no haya Wi-Fi, porque el reloj interno conserva la hora tras la primera sincronización NTP. Cada muestra se copia a un búfer circular de 1440 posiciones de 1600~bytes en PSRAM; si se llena, se descarta la más antigua. El intervalo se cambia desde la aplicación: el servidor lo incluye en sus respuestas y el firmware lo guarda en NVS.
+
+\subsection{Backend y validación}
+La función \texttt{bee-ingest} rechaza paquetes con dispositivo, arranque, fecha o rangos de valores inválidos, y descarta lecturas repetidas o fuera de orden dentro de un mismo arranque. La función \texttt{bee-history} valida cada elemento del lote con el mismo contrato y lo inserta mediante la función SQL \texttt{bee\_store\_history}, que usa \texttt{ON CONFLICT DO NOTHING} sobre la clave (dispositivo, arranque, secuencia). Las tablas solo son accesibles por el rol de servicio (RLS), y las capacidades de lectura y escritura se almacenan como hashes SHA-256.
+
+La figura~\ref{fig:supabase-funciones} muestra las cinco funciones de servidor desplegadas en el proyecto de Supabase, y la figura~\ref{fig:supabase-registros} los últimos registros reales de la tabla histórica, consultados con la CLI de Supabase. En esta última se observan el intervalo de 120~s, un reinicio del dispositivo (la secuencia vuelve a 1 a las 11:35:09, con un nuevo arranque) y una lectura del HX711 marcada como saturada.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figuras/term_supabase_functions.png}
+\caption{Funciones de servidor (Edge Functions) activas en Supabase, listadas con la CLI (24/11/2026).}
+\label{fig:supabase-funciones}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/term_supabase_registros.png}
+\caption{Últimos registros reales de la tabla \texttt{bee\_reading\_history} en Supabase (hora de Lima).}
+\label{fig:supabase-registros}
+\end{figure}
+
+\subsection{Compilación y carga del firmware}
+El firmware se compila y se carga en el ESP32-S3 por USB con PlatformIO (figura~\ref{fig:platformio}). La imagen ocupa el 15,2~\% de la flash de aplicación y el 14,4~\% de la RAM interna; los búferes grandes (historial y audio) se reservan en tiempo de ejecución en la PSRAM.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/term_platformio.png}
+\caption{Salida real de PlatformIO al compilar y cargar el firmware en el ESP32-S3.}
+\label{fig:platformio}
+\end{figure}
+
+\section{Evidencia de simulaciones}
+Antes de integrar cada subsistema en el montaje real se realizaron simulaciones de software con el mismo código o los mismos coeficientes que luego se usaron en el sistema.
+
+\subsection{Respuesta en frecuencia de la cadena de acondicionamiento de audio}
+Se simuló la respuesta de los filtros bicuadráticos con los coeficientes exactos de la aplicación (figura~\ref{fig:sim-filtros}). La cadena atenúa las frecuencias por debajo de 60~Hz y por encima de 3,6~kHz, conserva la banda principal de la colmena (100–700~Hz) y, cuando se detecta zumbido de red, aplica muescas estrechas en 60~Hz y sus armónicos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figuras/sim_filtros.pdf}
+\caption{Simulación de la respuesta en frecuencia de la cadena de acondicionamiento de audio.}
+\label{fig:sim-filtros}
+\end{figure}
+
+\subsection{Codificación IMA-ADPCM}
+Se simuló el codificador IMA-ADPCM del firmware con una señal sintética de 230~Hz y 460~Hz, representativa del zumbido de la colonia (figura~\ref{fig:sim-adpcm}). La señal reconstruida alcanzó una relación señal-ruido de 41,5~dB, por encima de los 25~dB fijados en el objetivo OE4, con una compresión de 4:1.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figuras/sim_adpcm.pdf}
+\caption{Simulación de la codificación IMA-ADPCM: señal original y reconstruida.}
+\label{fig:sim-adpcm}
+\end{figure}
+
+\subsection{Simulador de telemetría de la colmena}
+El repositorio incluye un simulador (\texttt{tools/ml/hive\_simulator.py}) que genera paquetes de telemetría con el mismo esquema que el firmware para distintos escenarios: colonia normal, enjambrazón y orfandad. Se utilizó para probar la aplicación y los algoritmos sin depender de la colmena. La figura~\ref{fig:sim-colmena} muestra diez minutos simulados de temperatura de cría, peso y RMS acústico. Los valores del simulador son sintéticos y sirven solo para pruebas funcionales; no se usan en el historial ni en los análisis.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/sim_colmena.pdf}
+\caption{Salida del simulador de telemetría para tres escenarios (datos sintéticos).}
+\label{fig:sim-colmena}
+\end{figure}
+
+\subsection{Pruebas unitarias automatizadas}
+La aplicación cuenta con 27 pruebas unitarias que se ejecutan en cada compilación: interpretación del paquete de telemetría y de datos ausentes, frescura de las lecturas, decodificación ADPCM y validación del formato de bloque, detección y cancelación de zumbido de red, supresión de impulsos, reducción espectral de ruido, cálculo de tendencias, valores inusuales, disponibilidad y exportación de registros. Las 27 pruebas finalizaron sin fallos (figura~\ref{fig:gradle}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figuras/term_gradle.png}
+\caption{Resultado real de las pruebas unitarias de la aplicación Android con Gradle.}
+\label{fig:gradle}
+\end{figure}
+
+% =============================================================================
+\chapter[Componente de valor agregado e impacto social]{Componente de valor agregado\\e impacto social}\label{cap:valor}
+% =============================================================================
+De las dos alternativas propuestas para la capa de valor agregado, el grupo eligió la \textbf{Opción~A: plataforma de visualización}. La razón es la naturaleza del usuario final: el apicultor necesita respuestas inmediatas y comprensibles («¿está bien mi colmena?», «¿qué cambió desde ayer?»), no series numéricas en bruto. Además, entrenar un modelo de aprendizaje automático específico exige un conjunto de grabaciones etiquetadas de colonias locales que todavía no existe (capítulo~\ref{cap:limitaciones}). La plataforma es la aplicación Android nativa APIVANCE, desarrollada en Kotlin con Jetpack Compose, que se conecta al backend descrito en el capítulo anterior.
+
+\section{Estructura de la plataforma}
+La aplicación se organiza en cuatro secciones accesibles desde una barra de navegación inferior (anexo~\ref{anx:capturas}):
+\begin{itemize}
+  \item \textbf{Panel:} estado general de la colmena, valor actual de cada variable con su unidad, estado de cada sensor (\texttt{ok}, sin respuesta, saturado, sin calibrar), indicador de frescura de los datos («Sincronizado» o la antigüedad de la última lectura) y lista de alertas activas ordenadas por gravedad. El ícono del panel muestra el número de alertas críticas.
+  \item \textbf{Colmena:} estetoscopio digital para escuchar en vivo los dos micrófonos (por la red local o por Internet), con reducción de interferencias, grabación de fragmentos y un clasificador de sonido que se ejecuta en el propio teléfono.
+  \item \textbf{Historial:} registros reales almacenados cada 120~s, con periodos de 1~h, 24~h, 7~días, 30~días o personalizados; gráficos interactivos con banda mínimo–máximo, indicadores por variable, interpretaciones automáticas y exportación.
+  \item \textbf{Ajustes:} intervalo de registro del dispositivo, límites de alerta por variable y activación de las notificaciones del sistema.
+\end{itemize}
+
+\section{Variables en tiempo real}
+Las lecturas llegan por WebSocket seguro desde la función \texttt{bee-live} sin que la aplicación tenga que consultar periódicamente al servidor. Una lectura se considera \emph{fresca} solo si se recibió hace como máximo 10~s y su hora de muestreo es coherente con el reloj del teléfono; en caso contrario, el panel deja de presentarla como actual y genera una alerta. Esta regla evita el error más peligroso de un sistema de monitoreo: mostrar como vigente un valor antiguo cuando el dispositivo ya dejó de transmitir.
+
+\section{Registros históricos exportables}
+La sección Historial consulta la tabla \texttt{bee\_reading\_history} mediante la función \texttt{bee-history}, que devuelve series agregadas por intervalos, estadísticos del periodo (promedio, mínimo, máximo, número de registros) y páginas de registros individuales. Sobre esos datos la aplicación calcula, sin intervención del usuario:
+\begin{itemize}
+  \item \textbf{Tendencia} de cada variable por regresión lineal de mínimos cuadrados sobre los promedios por intervalo; solo se declara «subió» o «bajó» si el coeficiente de determinación es $R^2 \ge 0{,}3$ y el cambio supera la resolución del sensor.
+  \item \textbf{Valores inusuales} mediante el puntaje $z$ robusto, basado en la mediana y la desviación absoluta mediana (MAD), que no se distorsiona con los propios valores atípicos:
+  \begin{equation}
+  z_i = \frac{0{,}6745\,(x_i - \tilde{x})}{\mathrm{MAD}},\qquad \mathrm{MAD}=\operatorname{mediana}\lvert x_i-\tilde{x}\rvert ,
+  \end{equation}
+  marcando como inusual todo intervalo con $\lvert z_i\rvert > 3{,}5$.
+  \item \textbf{Disponibilidad del registro}: porcentaje de muestras recibidas frente a las esperadas según el intervalo configurado, y duración del corte más largo.
+  \item \textbf{Interpretaciones en lenguaje natural}, por ejemplo «Temperatura de cría: subió 0,8~°C» o «Señal Wi-Fi débil (−78~dBm de media)», acompañadas de la acción sugerida.
+\end{itemize}
+
+Los registros del periodo elegido se exportan con un toque a \textbf{CSV} (UTF-8, separador punto y coma, legible directamente en Excel en configuración regional peruana) o a \textbf{Excel} (.xlsx), hasta 50\,000 filas por archivo. Cada fila incluye la fecha local y UTC, el dispositivo, el arranque y la secuencia, las diez variables con sus unidades, los tres ejes del acelerómetro y el estado de cada sensor. Así, el apicultor o un técnico agrícola pueden archivar los datos, compartirlos o analizarlos con herramientas de uso común.
+
+\section{Sistema automatizado de alertas tempranas}
+Cada vez que llega una lectura, el motor de alertas de la aplicación evalúa tres tipos de condiciones y las clasifica en tres niveles de gravedad (informativa, advertencia y crítica):
+\begin{enumerate}
+  \item \textbf{Pérdida de datos:} sin conexión con la nube (advertencia) o conexión activa pero sin lecturas frescas del ESP32-S3 (crítica), lo que suele indicar un corte de energía o de Wi-Fi en el apiario.
+  \item \textbf{Falla de sensores:} cualquier sensor con estado distinto de \texttt{ok} genera una advertencia con la acción recomendada (revisar cableado o calibración).
+  \item \textbf{Variables fuera de límite:} cada variable tiene un mínimo y un máximo configurables en Ajustes; si una lectura fresca los supera, se genera una alerta crítica que indica el valor, el límite y si está por encima o por debajo.
+\end{enumerate}
+
+Las alertas críticas se envían además como \textbf{notificaciones del sistema Android} en un canal de prioridad alta, que aparecen aunque el usuario esté en otra aplicación y abren APIVANCE al tocarlas. Para no saturar al usuario, la misma alerta no se repite antes de 30~minutos, y vuelve a notificarse si desaparece y reaparece. La tabla~\ref{tab:alertas} muestra los límites predeterminados.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Límites de alerta predeterminados de la aplicación (modificables por el usuario).}
+\label{tab:alertas}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.5cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.4cm} L}
+\toprule
+\textbf{Variable} & \textbf{Mínimo} & \textbf{Máximo} & \textbf{Activa por defecto} & \textbf{Situación que advierte} \\
+\midrule
+Temperatura de cría & 32 °C & 37 °C & Sí & Falla de termorregulación o enfriamiento de la cría \\
+Humedad de cría & 40 \% & 85 \% & Sí & Ambiente seco o riesgo de condensación \\
+RSSI del enlace Wi-Fi & −80 dBm & — & Sí & Enlace débil, riesgo de pérdida de datos \\
+Temperatura del alza & 10 °C & 40 °C & No & Sobrecalentamiento o frío extremo \\
+Humedad del alza & 30 \% & 90 \% & No & Condensación en el techo \\
+Diferencia térmica cría–alza & — & 12 °C & No & Mala ventilación o aislamiento \\
+Peso & 5 kg & 150 kg & No & Pérdida brusca de reservas o enjambrazón \\
+Aceleración & — & 12 m/s\textsuperscript{2} & No & Golpes, vuelco o manipulación \\
+RMS acústico (cría y piquera) & — & 8000 & No & Actividad sonora anómala \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las alertas de peso, aceleración y sonido vienen desactivadas porque esos subsistemas aún no están calibrados (capítulo~\ref{cap:limitaciones}); activarlas antes produciría falsas alarmas que restarían confianza al sistema.
+
+\section{Complemento: clasificación de sonido en el dispositivo}
+Aunque la opción elegida es la plataforma de visualización, la sección Colmena incorpora un clasificador acústico preentrenado, YAMNet \citep{yamnet}, ejecutado localmente con TensorFlow Lite. El modelo analiza ventanas de 0,975~s de audio a 16~kHz y devuelve la probabilidad de 521 clases de sonido; la aplicación muestra en español las más probables y destaca las relacionadas con abejas, zumbido e insectos. En la prueba de audio remoto identificó correctamente la clase «voz humana» (capítulo~\ref{cap:pruebas}). No se presenta como un modelo de la Opción~B, porque no fue reentrenado con datos propios: su función es ayudar al usuario a reconocer si lo que escucha procede de la colonia o de una fuente externa (voz, viento, motores).
+
+\section{Impacto social}
+La plataforma convierte las mediciones del ESP32-S3 en decisiones concretas para un usuario sin formación técnica:
+\begin{itemize}
+  \item \textbf{Menos aperturas y traslados:} el apicultor revisa el estado de la colmena desde su teléfono y solo acude al apiario cuando una alerta o una tendencia lo justifican, lo que reduce el estrés de la colonia y el costo de traslado.
+  \item \textbf{Reacción oportuna:} una caída de la temperatura de cría o la pérdida de comunicación se notifican en minutos y no días después, en la siguiente inspección.
+  \item \textbf{Información comprensible:} los valores se acompañan de su estado, de interpretaciones en lenguaje natural y de colores por gravedad; no es necesario leer gráficos técnicos para saber si hay un problema.
+  \item \textbf{Datos propios y portables:} la exportación a CSV y Excel permite al productor conservar su historial, compartirlo con técnicos o asociaciones y respaldar decisiones de manejo con evidencia.
+  \item \textbf{Base para la investigación local:} los registros acumulados son el punto de partida para caracterizar el comportamiento de las colonias en las condiciones del altiplano y, más adelante, para entrenar modelos propios.
+\end{itemize}
+
+% =============================================================================
+\chapter{Escenarios de prueba y resultados}\label{cap:pruebas}
+% =============================================================================
+Las pruebas se realizaron en banco (laboratorio) y en el apiario. La tabla~\ref{tab:pruebas} resume los escenarios y sus resultados; a continuación se detallan los más relevantes.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Escenarios de prueba y resultados obtenidos.}
+\label{tab:pruebas}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm} L >{\centering\arraybackslash}p{2.0cm}}
+\toprule
+\textbf{Escenario} & \textbf{Resultado} & \textbf{Estado} \\
+\midrule
+Detección de sensores & SHT31 de cría (0x45) y ADXL345 (0x53) en el bus 0; SHT31 del alza (0x44) en el bus 1; I\textsuperscript{2}S con datos en ambos canales & Cumplido \\
+Lecturas en banco & T 21–23 °C y HR 33–35 \% en ambos SHT31; aceleración en reposo de 9,73–9,97 m/s\textsuperscript{2}; RMS acústico variable en ambos canales & Cumplido \\
+Conexión Wi-Fi y nube & Conexión a la red de 2,4 GHz con RSSI de −61 a −74 dBm; envíos HTTPS con respuesta HTTP 200 cada ≈2 s & Cumplido \\
+Tiempo real en la app & Lectura mostrada con antigüedad de 0–1 s («Sincronizado») y reconexión automática del WSS & Cumplido \\
+Registro cada 120 s & 17 registros entre 10:58:56 y 11:30:00 con intervalo mediano de 120 s & Cumplido \\
+Corte de red de 5,5 min & 3 muestras guardadas en PSRAM y subidas juntas al reconectar; sin duplicados & Cumplido \\
+Audio por Internet & Primer bloque a los 9,5 s; 12 bloques consecutivos sin pérdidas, ≈1 por segundo & Cumplido \\
+Pesaje & Calibración provisional guardada y recuperada tras reinicio; deriva de 35 g en 68 s; lecturas saturadas en la prueba del 24/11 & Parcial \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Registro histórico automático}
+El 24 de noviembre de 2026 se puso en marcha el registro automático. La figura~\ref{fig:res-historial} muestra los registros reales almacenados en la base de datos: temperatura y humedad de ambos SHT31, una muestra cada 120~s. El aumento de temperatura a lo largo de la prueba corresponde al ambiente del lugar de ensayo, ya que el prototipo se encontraba en banco y no dentro de una colmena.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figuras/res_historial.pdf}
+\caption{Registros reales de temperatura y humedad almacenados cada 120 s (24/11/2026).}
+\label{fig:res-historial}
+\end{figure}
+
+Para comprobar la tolerancia a cortes, se configuró temporalmente el ESP32-S3 con una red inexistente durante 5,5~minutos. En ese lapso registró tres muestras (11:00:00, 11:02:00 y 11:04:00), que permanecieron en el búfer de PSRAM. Al restablecer la red, las tres llegaron a la base de datos en un mismo lote a las 11:05:07, con su hora de muestreo original y sin duplicados, lo que verifica el objetivo OE3. La figura~\ref{fig:serial-historial} reproduce la salida del monitor serie durante esta prueba.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/term_serial_historial.png}
+\caption{Monitor serie del ESP32-S3 durante la prueba de corte de red: el lote pendiente se sube al reconectar.}
+\label{fig:serial-historial}
+\end{figure}
+
+La conexión inicial del dispositivo a la red y a la nube se muestra en la figura~\ref{fig:serial-wifi}: el ESP32-S3 guarda las credenciales en NVS, se conecta, recibe respuestas HTTP~200 de \texttt{bee-ingest} y reporta las lecturas de cada sensor, incluida la saturación del HX711.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/term_serial_wifi.png}
+\caption{Monitor serie del ESP32-S3: conexión Wi-Fi, envíos a Supabase y lecturas de los sensores.}
+\label{fig:serial-wifi}
+\end{figure}
+
+\section{Audio remoto y calidad de la señal}
+Se verificó la escucha por Internet conectándose a \texttt{bee-live} con la misma capacidad de lectura que usa la aplicación. El primer bloque de audio llegó a los 9,5~s de la solicitud (tiempo que incluye el aviso al ESP32-S3 a través de \texttt{bee-ingest}, la acumulación de 1~s de audio y el primer saludo TLS) y, a partir de allí, se recibieron 12 bloques consecutivos sin pérdidas, aproximadamente uno por segundo.
+
+La figura~\ref{fig:res-espectro} muestra el espectro de los 12~s capturados. No se encontró zumbido de red apreciable: los armónicos de 50~Hz superaron a sus frecuencias vecinas en apenas 2,6~dB. Los picos impulsivos registrados tenían el ritmo de la voz humana y no la periodicidad de las ráfagas de Wi-Fi; el clasificador de sonidos de la aplicación identificó la clase «voz humana», coherente con un ensayo en banco con personas alrededor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figuras/res_espectro_remoto.pdf}
+\caption{Espectro del audio real recibido por Internet desde los dos micrófonos.}
+\label{fig:res-espectro}
+\end{figure}
+
+\section{Pesaje}
+La calibración provisional se guardó en NVS y se recuperó correctamente tras reiniciar, con la misma suma de verificación (\texttt{0BB1B7E2}). Con el objeto de referencia colocado, la lectura cambió de 0,510 a 0,475~kg en unos 68~s, una deriva de unos 35~g. En las pruebas del 24 de noviembre el HX711 entregó valores extremos del convertidor ($-8\,388\,608$), que el firmware marcó como saturación sin calcular un peso. Este subsistema requiere revisar el cableado del puente y el montaje mecánico antes de una validación de precisión.
+
+% =============================================================================
+\chapter{Limitaciones del modelo}\label{cap:limitaciones}
+% =============================================================================
+\begin{itemize}
+  \item \textbf{Notificaciones dependientes de la aplicación.} Las alertas se evalúan en el teléfono; las notificaciones del sistema se emiten mientras la aplicación está en ejecución, aunque sea en segundo plano. Si el sistema operativo la cierra, no hay aviso hasta volver a abrirla, porque el servidor todavía no envía notificaciones \emph{push}.
+  \item \textbf{Pesaje sin validar.} La calibración es provisional, con un objeto de referencia no certificado; se observó deriva y, en la última prueba, saturación del HX711. El peso tampoco distingue por sí solo entre miel, agua, abejas o manipulación.
+  \item \textbf{Pruebas de corta duración.} La mayor parte de las pruebas se realizó en banco y durante sesiones cortas en el apiario; falta una campaña continua de semanas dentro de la colmena para caracterizar el comportamiento real de las variables.
+  \item \textbf{Referencias biológicas no validadas.} El intervalo de 34,5–35,5~°C para la cría y las bandas acústicas usadas son hipótesis de trabajo tomadas de la literatura, no reglas diagnósticas validadas para las colonias locales.
+  \item \textbf{Búfer volátil.} El búfer de 48~h en PSRAM cubre cortes de red, pero se pierde si se corta la alimentación. Sin una primera sincronización NTP el dispositivo no registra, porque no puede marcar la hora.
+  \item \textbf{Dependencia de conectividad y energía.} El prototipo depende de una red Wi-Fi de 2,4~GHz en el apiario y de una fuente USB de 5~V; no dispone todavía de batería ni de panel solar.
+  \item \textbf{Límites del plan gratuito.} Publicar cada 2~s supone alrededor de 1,3 millones de invocaciones al mes, por encima de las 500\,000 incluidas en el plan gratuito de Supabase; para operar de forma permanente hay que reducir la frecuencia o cambiar de plan.
+  \item \textbf{Calibración pendiente de sensores.} Los offsets del ADXL345 (magnitud en reposo de hasta 9,97~m/s\textsuperscript{2} frente a 9,81~m/s\textsuperscript{2}) y la correspondencia física de los canales de audio aún deben ajustarse y confirmarse.
+  \item \textbf{Un solo dispositivo.} El sistema se probó con un único nodo; la escalabilidad a varios apiarios no se ha evaluado en condiciones reales.
+\end{itemize}
+
+% =============================================================================
+\chapter{Conclusiones}
+% =============================================================================
+\begin{enumerate}
+  \item Se desarrolló APIVANCE, un sistema IoT de monitoreo no invasivo basado en el ESP32-S3 que adquiere microclima, peso, vibración y sonido, los transmite de forma segura a la nube y los pone a disposición del apicultor en tiempo real y como registro histórico, con lo que se cumplió el objetivo general.
+  \item Los siete sensores se integraron al ESP32-S3 mediante dos buses I\textsuperscript{2}C, un bus I\textsuperscript{2}S y la interfaz serie del HX711. Cada 2~s se genera un paquete con los valores y el estado de cada sensor (OE1); el pesaje funciona a nivel de comunicación, pero su precisión está pendiente de validación.
+  \item La transmisión por HTTPS con verificación de certificado y la retransmisión por WSS permitieron visualizar las lecturas con una antigüedad de 0–1~s, por debajo del límite de 10~s planteado (OE2).
+  \item El registro automático guardó una muestra cada 120~s alineada al reloj y recuperó sin duplicados las muestras tomadas durante un corte de red de 5,5~minutos, con un búfer dimensionado para 48~h (OE3).
+  \item La compresión IMA-ADPCM redujo el audio estéreo a 16~kB/s con una relación señal-ruido simulada de 41,5~dB, y la escucha por Internet entregó bloques continuos sin pérdidas (OE4).
+  \item Las simulaciones de filtros y de codificación, el simulador de telemetría y las 27 pruebas unitarias, junto con las pruebas de banco y de campo, verificaron el funcionamiento de cada subsistema y permitieron identificar con claridad las tareas pendientes (OE5).
+  \item La aplicación Android cumple los tres requisitos de la plataforma de visualización: variables en tiempo real con control de frescura, historial exportable a CSV y Excel, y alertas tempranas con notificaciones del sistema. Con ello las mediciones del hardware se convierten en información útil para un apicultor sin conocimientos técnicos.
+\end{enumerate}
+
+La tabla~\ref{tab:cumplimiento} resume el grado de cumplimiento de cada objetivo específico y la evidencia que lo respalda.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Cumplimiento de los objetivos específicos.}
+\label{tab:cumplimiento}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.1cm} L >{\raggedright\arraybackslash}p{4.4cm} >{\centering\arraybackslash}p{1.7cm}}
+\toprule
+\textbf{Obj.} & \textbf{Meta} & \textbf{Resultado obtenido} & \textbf{Estado} \\
+\midrule
+OE1 & Siete sensores integrados, paquete cada 2 s con estado & Todos detectados y reportados; peso sin validar & Parcial \\
+OE2 & Antigüedad de recepción $\le$ 10 s & 0–1 s en la aplicación & Cumplido \\
+OE3 & Registro cada 120 s sin duplicados ni pérdidas en cortes & 17 registros a 120 s; corte de 5,5 min recuperado & Cumplido \\
+OE4 & Audio a 16 kB/s con SNR $\ge$ 25 dB & SNR simulada de 41,5 dB; 12 bloques sin pérdidas & Cumplido \\
+OE5 & Verificación documentada & Simulaciones, 27 pruebas unitarias, banco y campo & Cumplido \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\chapter{Recomendaciones}
+% =============================================================================
+\begin{enumerate}
+  \item Revisar el cableado del puente de celdas y fijar una plataforma rígida; luego recalibrar con masas certificadas, repetir ciclos vacío–carga–vacío, comprobar las cuatro esquinas y documentar la exactitud y la deriva.
+  \item Realizar una campaña de registro continuo de al menos varias semanas con el prototipo instalado dentro de una colmena, acompañada de inspecciones apícolas que permitan relacionar las mediciones con el estado observado de la colonia.
+  \item Incorporar una batería con panel solar y un modo de bajo consumo, y evaluar la autonomía del sistema en el apiario.
+  \item Guardar el búfer histórico en la memoria flash (por ejemplo, con LittleFS) para conservar las muestras también ante cortes de alimentación.
+  \item Reducir la frecuencia de publicación en vivo cuando nadie esté mirando la aplicación, para mantenerse dentro de los límites del plan gratuito del backend.
+  \item Proteger los sensores con encapsulados adecuados contra humedad, propóleo y viento, y calibrar los offsets del acelerómetro.
+  \item Mover la evaluación de alertas al servidor y enviar notificaciones \emph{push} (por ejemplo, con Firebase Cloud Messaging) o correo electrónico, para que el apicultor reciba los avisos críticos aunque la aplicación esté cerrada.
+  \item Construir un conjunto de grabaciones etiquetadas de colmenas locales que permita, en una etapa posterior, validar las referencias acústicas utilizadas y reentrenar el clasificador acústico (aprendizaje por transferencia sobre YAMNet) para detectar enjambrazón u orfandad.
+\end{enumerate}
+
+% =============================================================================
+% REFERENCIAS
+% =============================================================================
+\renewcommand{\bibname}{Referencias bibliográficas}
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Referencias bibliográficas}
+\setlength{\itemsep}{0.35em}
+\small
+\bibitem[Analog Devices(2015)]{adxl345} Analog Devices. (2015). \textit{ADXL345: 3-axis, ±2 g/±4 g/±8 g/±16 g digital accelerometer} (Hoja de datos, Rev.~E). \url{https://www.analog.com/media/en/technical-documentation/data-sheets/adxl345.pdf}
+\bibitem[Avia Semiconductor(s.f.)]{hx711} Avia Semiconductor. (s.f.). \textit{HX711: 24-bit analog-to-digital converter (ADC) for weigh scales} (Hoja de datos). \url{https://cdn.sparkfun.com/assets/b/f/5/a/e/hx711F_EN.pdf}
+\bibitem[Bristow-Johnson(2005)]{rbj} Bristow-Johnson, R. (2005). \textit{Cookbook formulae for audio EQ biquad filter coefficients}. \url{https://www.w3.org/TR/audio-eq-cookbook/}
+\bibitem[Cecchi et~al.(2020)]{cecchi2020} Cecchi, S., Spinsante, S., Terenzi, A. y Orcioni, S. (2020). A smart sensor-based measurement system for advanced bee hive monitoring. \textit{Sensors, 20}(9), 2726. \url{https://doi.org/10.3390/s20092726}
+\bibitem[Espressif Systems(2023)]{esp32s3} Espressif Systems. (2023). \textit{ESP32-S3-WROOM-1 / ESP32-S3-WROOM-1U datasheet}. \url{https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf}
+\bibitem[Ferrari et~al.(2008)]{ferrari2008} Ferrari, S., Silva, M., Guarino, M. y Berckmans, D. (2008). Monitoring of swarming sounds in bee hives for early detection of the swarming period. \textit{Computers and Electronics in Agriculture, 64}(1), 72–77. \url{https://doi.org/10.1016/j.compag.2008.05.010}
+\bibitem[Interactive Multimedia Association(1992)]{ima1992} Interactive Multimedia Association. (1992). \textit{Recommended practices for enhancing digital audio compatibility in multimedia systems} (Rev.~3.00).
+\bibitem[Kviesis y Zacepins(2015)]{kviesis2015} Kviesis, A. y Zacepins, A. (2015). System architectures for real-time bee colony temperature monitoring. \textit{Procedia Computer Science, 43}, 86–94. \url{https://doi.org/10.1016/j.procs.2014.12.012}
+\bibitem[Meikle y Holst(2015)]{meikle2015} Meikle, W. G. y Holst, N. (2015). Application of continuous monitoring of honeybee colonies. \textit{Apidologie, 46}(1), 10–22. \url{https://doi.org/10.1007/s13592-014-0298-x}
+\bibitem[Seeley(2010)]{seeley2010} Seeley, T. D. (2010). \textit{Honeybee democracy}. Princeton University Press.
+\bibitem[Sensirion(2022)]{sht3x} Sensirion. (2022). \textit{Datasheet SHT3x-DIS: Humidity and temperature sensor}. \url{https://sensirion.com/products/catalog/SHT31-DIS-B}
+\bibitem[Supabase(2026)]{supabase} Supabase. (2026). \textit{Supabase documentation: Edge Functions, Realtime and Row Level Security}. \url{https://supabase.com/docs}
+\bibitem[TDK InvenSense(2014)]{inmp441} TDK InvenSense. (2014). \textit{INMP441: Omnidirectional microphone with bottom port and I\textsuperscript{2}S digital output} (Hoja de datos). \url{https://invensense.tdk.com/wp-content/uploads/2015/02/INMP441.pdf}
+\bibitem[TensorFlow(2020)]{yamnet} TensorFlow. (2020). \textit{YAMNet: Sound classification model trained on AudioSet}. \url{https://github.com/tensorflow/models/tree/master/research/audioset/yamnet}
+\bibitem[Zacepins et~al.(2015)]{zacepins2015} Zacepins, A., Brusbardis, V., Meitalovs, J. y Stalidzans, E. (2015). Challenges in the development of precision beekeeping. \textit{Biosystems Engineering, 130}, 60–71. \url{https://doi.org/10.1016/j.biosystemseng.2014.12.001}
+\end{thebibliography}
+
+% =============================================================================
+% ANEXOS
+% =============================================================================
+\appendix
+\renewcommand{\thechapter}{\Alph{chapter}}
+\titleformat{\chapter}[hang]{\normalfont\LARGE\bfseries\color{unajnavy}}{Anexo \thechapter.}{0.6em}{}
+
+\chapter{Anexos y evidencias de simulación}
+\section{Capturas de pantalla del dashboard operativo}\label{anx:capturas}
+Las capturas siguientes se tomaron el 24 de noviembre de 2026 en un teléfono Android conectado al sistema en funcionamiento, con datos reales del ESP32-S3.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{figuras/app_panel.png}\caption{Panel principal: estado general, conexiones y alertas.}\end{subfigure}\hfill
+\begin{subfigure}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{figuras/app_historial.png}\caption{Historial y análisis con la serie de temperatura de cría.}\end{subfigure}\hfill
+\begin{subfigure}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{figuras/app_historial_grafico.png}\caption{Gráfico interactivo con banda mínimo–máximo.}\end{subfigure}
+\caption{Capturas de la aplicación Android: panel e historial.}
+\label{fig:app1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{figuras/app_colmena.png}\caption{Sección Colmena: estetoscopio digital y reducción de interferencias.}\end{subfigure}\hspace{0.04\linewidth}
+\begin{subfigure}{0.32\linewidth}\centering\includegraphics[width=\linewidth]{figuras/app_ajustes.png}\caption{Ajustes: intervalo de registro (120 s por defecto) y límites de alerta.}\end{subfigure}
+\caption{Capturas de la aplicación Android: estetoscopio y ajustes.}
+\label{fig:app2}
+\end{figure}
+
+\section{Código fuente}\label{anx:codigo}
+El código completo se encuentra en el repositorio del proyecto (carpetas \texttt{src/}, \texttt{include/}, \texttt{supabase/} y \texttt{android/}). A continuación se incluyen los extractos más representativos.
+
+\subsection{Bucle principal del firmware}
+\lstinputlisting[language=C++,firstline=910,lastline=956,caption={Bucle principal: lectura de sensores cada 2 s y publicación (\texttt{src/main.cpp}).}]{codigo/main.cpp}
+
+\subsection{Lectura del HX711}
+\lstinputlisting[language=C++,firstline=411,lastline=437,caption={Lectura de 24 bits del HX711 con selección de ganancia 64 (\texttt{src/main.cpp}).}]{codigo/main.cpp}
+
+\subsection{Registro histórico en PSRAM y subida por lotes}
+\lstinputlisting[language=C++,firstline=54,lastline=135,caption={Búfer circular del historial y subida a \texttt{bee-history} (\texttt{src/telemetry.cpp}).}]{codigo/telemetry.cpp}
+\lstinputlisting[language=C++,firstline=268,lastline=276,caption={Decisión de registro alineada al reloj UTC (\texttt{src/telemetry.cpp}).}]{codigo/telemetry.cpp}
+
+\subsection{Codificador IMA-ADPCM del audio remoto}
+\lstinputlisting[language=C++,firstline=49,lastline=107,caption={Codificador IMA-ADPCM y formato de bloque (\texttt{src/audio\_streamer.cpp}).}]{codigo/audio_streamer.cpp}
+
+\subsection{Tabla histórica en la base de datos}
+\lstinputlisting[language=SQL,firstline=9,lastline=39,caption={Definición de la tabla \texttt{bee\_reading\_history} y su índice (migración SQL).}]{codigo/historial.sql}
+
+\subsection{Recepción de lotes en el servidor}
+\lstinputlisting[language=TypeScript,caption={Validación e inserción idempotente de lotes en \texttt{bee-history}.}]{codigo/bee-history-post.ts}
+
+\end{document}

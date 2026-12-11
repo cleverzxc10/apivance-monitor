@@ -1,0 +1,15 @@
+<section id="hardware">
+<div class="head">
+<p class="eyebrow rise">Hardware</p>
+<h2 class="rise" style="--i:1;">Un ESP32-S3 y siete sensores en una protoboard</h2>
+</div>
+<div class="row" style="flex:1; gap:40px; align-items:stretch;">
+<div class="frame fadein" style="--i:2; padding:16px;"><img src="/_blob/ff896aff061c1aff8bd2eaad9a89913b" alt="Diagrama esquemático: ESP32-S3 conectado a dos SHT31 y un ADXL345 por I²C, al HX711 por GPIO4 y GPIO5 y a dos INMP441 por I²S" style="width:960px; height:548px; object-fit:contain;"></div>
+<div style="width:520px; display:flex; flex-direction:column; gap:20px;">
+<img class="photo fadein" style="--i:3; width:520px; height:293px;" src="/_blob/51fedcb80561eb09c9320844ad5db621" alt="Protoboard con el ESP32-S3, el módulo HX711 y el cableado de los sensores">
+<p class="body rise" style="--i:4;"><span class="strong">I²C 0</span> GPIO 8/9 · <span class="strong">I²C 1</span> GPIO 10/11<br><span class="strong">HX711</span> GPIO 4/5 · <span class="strong">I²S</span> GPIO 16/17/6</p>
+</div>
+</div>
+<p class="foot"><span>APIVANCE · Diagrama esquemático</span><span>8</span></p>
+<aside>Mostrar el esquemático y luego el montaje real en la protoboard. Dos buses I²C: el SHT31 de cría con el ADXL345 en el bus 0 y el SHT31 del alza en el bus 1. HX711 en GPIO 4 y 5 con las cuatro celdas en puente de Wheatstone. Los dos micrófonos comparten el bus I²S; el pin L/R decide qué canal usa cada uno. Señalar estas conexiones en el prototipo durante la demo.</aside>
+</section>

@@ -1,0 +1,10 @@
+<section id="supabase-datos" class="dark">
+<div class="head">
+<p class="eyebrow rise">Base de datos</p>
+<h2 class="rise" style="--i:1;">Registros reales guardados cada 120 segundos</h2>
+</div>
+<img class="shot fadein" style="--i:2; width:1560px; height:468px;" src="/_blob/ec2f2fd60163f6d3a9ab5d7ed02bf797" alt="Últimos registros reales de la tabla bee_reading_history con temperatura, humedad, aceleración, audio, RSSI y estado del peso, uno cada 120 segundos">
+<p class="body rise" style="--i:3;">Tabla <span class="strong">bee_reading_history</span>: hora, secuencia y valor de cada sensor. La clave dispositivo + arranque + secuencia impide duplicados; a las 11:35:09 se ve un reinicio (la secuencia vuelve a 1).</p>
+<p class="foot"><span>APIVANCE · Supabase (consulta real del 24/11/2026)</span><span>12</span></p>
+<aside>Estos son registros reales consultados en Supabase. Se ven el intervalo de 2 minutos, un reinicio del dispositivo y una lectura del peso marcada como saturada: el sistema guarda también el estado de cada sensor, no solo el valor. En la demo, la pantalla Historial lee esta misma tabla.</aside>
+</section>

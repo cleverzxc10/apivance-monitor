@@ -1,0 +1,17 @@
+<section id="funcionamiento">
+<div class="head">
+<p class="eyebrow rise">Funcionamiento</p>
+<h2 class="rise" style="--i:1;">De los sensores al teléfono en cuatro bloques</h2>
+</div>
+<div class="row" style="flex:1; align-items:center; gap:48px;">
+<div class="frame fadein" style="--i:2; padding:20px;"><img src="/_blob/f0c83530f221caa508dfeb959a2501b3" alt="Diagrama de bloques: entradas (sensores), procesamiento (ESP32-S3), comunicaciones (Wi-Fi, Supabase, WebSocket) y salidas (aplicación Android y monitor serie)" style="width:1000px; height:583px; object-fit:contain;"></div>
+<div class="steps" style="width:480px;">
+<div class="step rise" style="--i:3;"><p class="badge">1</p><p class="st">Entradas<br><span class="sub">7 sensores digitales</span></p></div>
+<div class="step rise" style="--i:4;"><p class="badge">2</p><p class="st">Procesamiento<br><span class="sub">ESP32-S3 con FreeRTOS</span></p></div>
+<div class="step rise" style="--i:5;"><p class="badge">3</p><p class="st">Comunicación<br><span class="sub">Wi-Fi, HTTPS y WSS</span></p></div>
+<div class="step rise" style="--i:6;"><p class="badge">4</p><p class="st">Salidas<br><span class="sub">App Android y monitor serie</span></p></div>
+</div>
+</div>
+<p class="foot"><span>APIVANCE · Diagrama de bloques funcional</span><span>5</span></p>
+<aside>Recorrer el diagrama de izquierda a derecha. Entradas: los siete sensores. Procesamiento: el ESP32-S3 lee cada 2 s, filtra el audio, guarda la calibración del peso y el historial en PSRAM. Comunicación: Wi-Fi de 2,4 GHz con HTTPS a Supabase y WebSocket seguro hacia la app. Salidas: la app y el monitor serie. No hay actuadores: el sistema observa sin intervenir. Se alimenta con USB de 5 V.</aside>
+</section>

@@ -1,0 +1,19 @@
+<section id="sensores">
+<div class="head">
+<p class="eyebrow rise">Sensores</p>
+<h2 class="rise" style="--i:1;">Qué mide el prototipo y cómo se conecta</h2>
+</div>
+<div class="fadein" style="--i:2;">
+<table>
+<tr><th style="width:24%;">Sensor</th><th style="width:30%;">Variable</th><th style="width:22%;">Interfaz</th><th>Ubicación</th></tr>
+<tr><td>2 × SHT31</td><td>Temperatura y humedad</td><td>I²C (dos buses)</td><td>Cámara de cría y alza</td></tr>
+<tr><td>4 celdas 50 kg + HX711</td><td>Peso de la colmena</td><td>Serie 2 hilos, 24 bits</td><td>Bajo las 4 esquinas</td></tr>
+<tr><td>ADXL345</td><td>Vibración y golpes</td><td>I²C (0x53)</td><td>Estructura de la colmena</td></tr>
+<tr><td>2 × INMP441</td><td>Sonido estéreo 16 kHz</td><td>I²S compartido</td><td>Interior y piquera</td></tr>
+<tr><td>ESP32-S3 (Wi-Fi)</td><td>Señal RSSI</td><td>Integrado</td><td>Nodo de control</td></tr>
+</table>
+</div>
+<p class="body rise" style="--i:3;">Todos los sensores son digitales y funcionan a <span class="strong">3,3 V</span> desde el regulador de la placa; cada lectura viaja con su <span class="strong">estado</span> (ok, saturado, sin respuesta…).</p>
+<p class="foot"><span>APIVANCE · Selección de componentes</span><span>6</span></p>
+<aside>Explicar por qué cada sensor: SHT31 por su exactitud de ±0,3 °C y ±2 % HR, dos buses I²C porque ambos comparten dirección. Báscula de cuatro celdas en puente de Wheatstone con el HX711 de 24 bits. ADXL345 para golpes y manipulación. Dos micrófonos digitales INMP441 en el mismo bus I²S, uno interior y otro en la piquera. En la demo se puede señalar cada sensor en el prototipo físico.</aside>
+</section>

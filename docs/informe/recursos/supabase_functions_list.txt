@@ -1,0 +1,12 @@
+│
+◇  Fetching functions...
+
+  
+   ID                                   | NAME        | SLUG        | STATUS | VERSION | UPDATED_AT (UTC)    
+  --------------------------------------|-------------|-------------|--------|---------|---------------------
+   b420333f-a77f-4d6c-ba57-543685173efd | bee-audio   | bee-audio   | ACTIVE | 2       | 2026-11-24 15:55:55 
+   222c7b2d-bdae-4e37-80e6-99816c0a5a9c | bee-live    | bee-live    | ACTIVE | 5       | 2026-11-24 15:55:49 
+   7104b54d-9f92-4df1-9528-80342764c1f3 | bee-release | bee-release | ACTIVE | 2       | 2026-11-19 02:15:07 
+   0cd35cda-95e8-4bef-9575-ccfe9224996a | bee-history | bee-history | ACTIVE | 1       | 2026-11-24 15:55:37 
+   c1ee623a-b11b-4c1c-b84b-5f03b44b31e9 | bee-ingest  | bee-ingest  | ACTIVE | 4       | 2026-11-24 15:55:43 
+

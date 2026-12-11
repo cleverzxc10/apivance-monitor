@@ -1,0 +1,21 @@
+<section id="supabase" class="dark">
+<div class="head">
+<p class="eyebrow rise">Backend en la nube</p>
+<h2 class="rise" style="--i:1;">Supabase recibe, valida y guarda cada medición</h2>
+</div>
+<div class="row" style="gap:40px; align-items:flex-start;">
+<img class="shot fadein" style="--i:2; width:1080px; height:301px;" src="/_blob/c554d71d1e437700635e9b58ef2f3044" alt="Salida de la CLI de Supabase: cinco Edge Functions activas (bee-audio, bee-live, bee-release, bee-history, bee-ingest)">
+<div class="card rise" style="--i:3; flex:1; padding:28px;">
+<p class="k">Seguridad</p>
+<p class="t">Tablas con RLS: solo el servidor accede. ESP32 y app usan capacidades distintas, guardadas como hash SHA-256.</p>
+</div>
+</div>
+<div class="grid4" style="gap:20px;">
+<div class="card rise" style="--i:4; padding:24px;"><p class="k">bee-ingest</p><p class="t" style="font-size:24px;">Recibe la lectura del ESP32 cada 2 s</p></div>
+<div class="card rise" style="--i:5; padding:24px;"><p class="k">bee-live</p><p class="t" style="font-size:24px;">Envía datos y audio a la app por WSS</p></div>
+<div class="card rise" style="--i:6; padding:24px;"><p class="k">bee-history</p><p class="t" style="font-size:24px;">Guarda y consulta el historial</p></div>
+<div class="card rise" style="--i:7; padding:24px;"><p class="k">bee-audio</p><p class="t" style="font-size:24px;">Retransmite el audio remoto</p></div>
+</div>
+<p class="foot"><span>APIVANCE · Supabase (CLI, 24/11/2026)</span><span>11</span></p>
+<aside>Captura real de la CLI de Supabase con las funciones desplegadas y activas. Explicar el rol de cada una: bee-ingest recibe la lectura cada 2 s; bee-live empuja datos y audio a la app por WebSocket; bee-history guarda y consulta el historial; bee-audio retransmite el audio. bee-release distribuye el APK. Ninguna tabla es accesible desde fuera sin pasar por estas funciones.</aside>
+</section>

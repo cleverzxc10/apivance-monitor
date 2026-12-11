@@ -1,0 +1,15 @@
+<section id="registro" class="dark">
+<div class="head">
+<p class="eyebrow rise">Resultados · Registro histórico</p>
+<h2 class="rise" style="--i:1;">Una muestra cada 120 s, incluso si se cae la red</h2>
+</div>
+<div class="row" style="gap:36px; align-items:flex-start;">
+<div style="flex:1; display:flex; flex-direction:column; gap:16px;">
+<img class="shot fadein" style="--i:2; width:960px; height:296px;" src="/_blob/861cc4c0a400e49080abaaa5220b16bd" alt="Monitor serie durante la prueba de corte de red: el ESP32 pierde la conexión, se reconecta y sube un lote de 3 muestras pendientes">
+<p class="body rise" style="--i:3;">Prueba de corte de <span class="strong">5,5 min</span>: las muestras de 11:00, 11:02 y 11:04 quedaron en PSRAM y llegaron juntas a las 11:05:07, <span class="strong">sin duplicados</span>.</p>
+</div>
+<div class="frame fadein" style="--i:3; width:668px; padding:16px;"><img src="/_blob/1e0fd7e74c8453bee6c0ce41e585a817" alt="Gráfico de temperatura y humedad de cría y alza registradas cada 120 segundos el 24 de noviembre de 2026" style="width:636px; height:366px; object-fit:contain;"></div>
+</div>
+<p class="foot"><span>APIVANCE · Escenarios de prueba y resultados</span><span>16</span></p>
+<aside>El ESP32 decide cuándo registrar según el reloj UTC, así las muestras quedan alineadas cada 2 minutos. Si no hay red, las guarda en un búfer de 1440 muestras (48 h) y las sube por lotes al reconectar. Lo probamos cortando la red 5,5 minutos: las tres muestras llegaron después, con su hora original y sin duplicarse. El búfer cubre cortes de red, no de energía.</aside>
+</section>

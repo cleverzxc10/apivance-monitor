@@ -1,0 +1,15 @@
+<section id="estetoscopio" style="flex-direction:row; gap:72px; align-items:center;">
+<img class="phone fadein" style="width:383px; height:780px;" src="/_blob/3ffe9fcfa71ad3f6eb00150c7fb944b7" alt="Sección Colmena de la app: estetoscopio digital con selección de canal cría, piquera o estéreo, osciloscopio y reducción de interferencias">
+<div style="flex:1; display:flex; flex-direction:column; gap:28px;">
+<p class="eyebrow rise">Aplicación · Estetoscopio digital</p>
+<h2 class="rise" style="--i:1;">Escuchar la colmena desde cualquier lugar</h2>
+<div class="grid2" style="gap:20px;">
+<div class="card rise" style="--i:2; padding:26px;"><p class="k">Red local</p><p class="t">Conexión directa al ESP32-S3 por TCP: audio PCM estéreo con ≈50 ms de retardo.</p></div>
+<div class="card rise" style="--i:3; padding:26px;"><p class="k">Internet</p><p class="t">Bloques IMA-ADPCM de 1 s vía Supabase: 16 kB/s y ≈3 s de retardo.</p></div>
+<div class="card rise" style="--i:4; padding:26px;"><p class="k">Limpieza</p><p class="t">Filtros de 60 Hz y 3,6 kHz, muescas de red, recorte de clics y reducción de siseo.</p></div>
+<div class="card rise" style="--i:5; padding:26px;"><p class="k">YAMNet</p><p class="t">Clasificador de sonidos TFLite en el teléfono, cada ~1 s sobre audio real.</p></div>
+</div>
+</div>
+<p class="foot"><span>APIVANCE · Funcionalidades de la aplicación</span><span>15</span></p>
+<aside>El estetoscopio permite oír el interior y la piquera. En la misma red se conecta directo al ESP32; desde otra red el audio viaja comprimido por Supabase, solo mientras alguien escucha. En la prueba por Internet recibimos 12 bloques seguidos sin pérdidas. YAMNet es un modelo general de sonidos (AudioSet): sirve de apoyo, no es un diagnóstico apícola. En la demo pulsaremos el botón de reproducir.</aside>
+</section>
