@@ -1,0 +1,154 @@
+% Documento de entrega – ApiVance Monitor
+% Compilación: tectonic Entrega_ApiVance_Monitor.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.88]}{\setmonofont{Latin Modern Mono}}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{xcolor}
+\definecolor{unajnavy}{HTML}{000262}
+\definecolor{honey}{HTML}{C77700}
+\definecolor{boxbg}{HTML}{F6F2E9}
+\definecolor{rule}{HTML}{E3DCCD}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries\color{unajnavy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.5em}
+\usepackage{tabularx,booktabs,array}
+\renewcommand{\arraystretch}{1.3}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{gray}ApiVance Monitor · Documento de entrega}
+\fancyhead[R]{\small\color{gray}v1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\usepackage[colorlinks=true,urlcolor=honey,linkcolor=unajnavy]{hyperref}
+\hypersetup{pdftitle={ApiVance Monitor – Documento de entrega},pdfauthor={Equipo APIVANCE – UNAJ}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\newcommand{\repo}{https://github.com/cleverzxc10/apivance-monitor}
+\newcommand{\apk}{https://github.com/cleverzxc10/apivance-monitor/releases/download/v1.0.0/ApiVance-Monitor-v1.0.0.apk}
+\newtcolorbox{panel}{colback=boxbg,colframe=rule,boxrule=0.8pt,arc=6pt,left=10pt,right=10pt,top=8pt,bottom=8pt}
+\newtcolorbox{cmd}{colback=white,colframe=rule,boxrule=0.6pt,arc=4pt,left=8pt,right=8pt,top=4pt,bottom=4pt,fontupper=\ttfamily\small}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Encabezado
+\begin{minipage}{0.2\linewidth}\includegraphics[width=\linewidth]{../img/apivance-logo.png}\end{minipage}\hfill
+\begin{minipage}{0.76\linewidth}
+{\color{honey}\small\bfseries PROYECTO APIVANCE · DOCUMENTO DE ENTREGA}\\[2pt]
+{\fontsize{26}{30}\selectfont\bfseries\color{unajnavy} ApiVance Monitor}\\[4pt]
+{\large Sistema IoT de monitoreo no invasivo de colmenas con ESP32-S3}\\[4pt]
+{\small Taller de Innovación Tecnológica · Universidad Nacional de Juliaca · Semestre 2026-II}
+\end{minipage}
+
+\vspace{0.8em}
+\begin{panel}
+\textbf{Repositorio:} \url{\repo}\\[3pt]
+\textbf{Descarga directa del APK (v1.0.0):} \href{\apk}{ApiVance-Monitor-v1.0.0.apk} \;(28,7 MB)\\[3pt]
+\textbf{Página de la Release:} \url{\repo/releases/tag/v1.0.0}\\[3pt]
+\textbf{SHA-256 del APK:} {\ttfamily\footnotesize 5a16646988a3104770abd16c531f5351b26ababf52eea859d35d37f0d3e394b3}
+\end{panel}
+
+% ----------------------------------------------------------------
+\section{Nombre definitivo del proyecto}
+\textbf{ApiVance Monitor}. El nombre conserva la identidad del proyecto APIVANCE y describe su función principal: supervisar la colmena de forma continua. En Android la aplicación se identifica como \texttt{com.apivance.monitor} (versión 1.0.0), y el repositorio se llama \texttt{apivance-monitor}.
+
+\section{Descripción breve}
+ApiVance Monitor permite saber qué ocurre dentro de una colmena \emph{sin abrirla}. Un nodo con ESP32-S3 instalado en la colmena mide cada 2 segundos la temperatura y la humedad de la cámara de cría y del alza (2 × SHT31), el peso (4 celdas de carga con HX711), la vibración (ADXL345) y el sonido (2 × INMP441). Los datos viajan por Wi-Fi y HTTPS a Supabase; cada 120 segundos se guarda una muestra completa en la base de datos, y la aplicación Android muestra la información en tiempo real, con historial, gráficos, indicadores y alertas.
+
+\section{Enlace al repositorio de GitHub}
+\url{\repo}
+
+El repositorio contiene el código fuente completo (firmware, backend y aplicación), el README con instrucciones, la documentación de hardware y el informe del proyecto.
+
+\section{Enlace de descarga del APK}
+\begin{itemize}
+  \item Descarga directa: \href{\apk}{\nolinkurl{\apk}}
+  \item Última versión publicada: \url{\repo/releases/latest}
+\end{itemize}
+
+\section{Cómo descargar el proyecto}
+\textbf{Opción A — con Git:}
+\begin{cmd}
+git clone https://github.com/cleverzxc10/apivance-monitor.git\\
+cd apivance-monitor
+\end{cmd}
+\textbf{Opción B — sin Git:} en la página del repositorio, pulsa \emph{Code} \(\rightarrow\) \emph{Download ZIP} y descomprime el archivo.
+
+\section{Cómo instalar el APK en Android}
+\begin{enumerate}
+  \item En el teléfono, abre el \href{\apk}{enlace de descarga del APK} y espera a que termine la descarga.
+  \item Abre el archivo \path{ApiVance-Monitor-v1.0.0.apk} desde la notificación de descarga o desde \emph{Archivos \(\rightarrow\) Descargas}.
+  \item Si Android lo solicita, activa \emph{Permitir desde esta fuente} (instalación de apps de origen desconocido) para el navegador o el gestor de archivos y vuelve atrás.
+  \item Pulsa \textbf{Instalar} y luego \textbf{Abrir}.
+  \item En Android 13 o superior, acepta el permiso de notificaciones si quieres recibir alertas.
+\end{enumerate}
+\textbf{Alternativa con ADB} (depuración USB o inalámbrica activada): \path{adb install ApiVance-Monitor-v1.0.0.apk}.
+
+La versión publicada ya está vinculada a la colmena del proyecto (Colmena 01) mediante una capacidad \emph{de solo lectura}; no hay que configurar nada para ver los datos.
+
+\section{Requisitos}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{4.2cm} X}
+\toprule
+Para usar la app & Android 8.0 (API 26) o superior, conexión a Internet. Para ver datos en vivo, el nodo ESP32-S3 debe estar encendido y conectado a Wi-Fi. \\
+Para compilar la app & Android Studio reciente, o JDK 17+ y el SDK de Android 36 (Gradle Wrapper incluido). \\
+Para el firmware & Placa ESP32-S3-WROOM-1 N16R8, sensores según \href{\repo/blob/main/docs/CONEXIONES.md}{docs/CONEXIONES.md}, Python 3 y PlatformIO. \\
+Para el backend & Proyecto de Supabase (plan gratuito) y Supabase CLI. \\
+\bottomrule
+\end{tabularx}
+
+\section{Configuración básica}
+El repositorio no contiene contraseñas, tokens ni claves privadas. Para una instalación propia:
+\begin{enumerate}
+  \item \textbf{Supabase:} aplica las migraciones de \path{supabase/migrations/} y despliega las funciones:
+  \begin{cmd}
+supabase link --project-ref <PROJECT\_REF>\\
+supabase db push\\
+supabase functions deploy bee-ingest bee-live bee-history bee-audio bee-release
+  \end{cmd}
+  Registra el dispositivo en \texttt{bee\_devices} con los hashes SHA-256 de sus capacidades de escritura (ESP32) y de lectura (app).
+  \item \textbf{Configuración privada:} copia \path{config/telemetry.example.json} a \path{.secrets/bee.local.json}, complétalo (Wi-Fi, URL, clave publicable, \texttt{device\_id} y capacidades) y ejecuta \texttt{python tools/configure\_telemetry.py}. Se generan \path{.secrets/firmware_secrets.h} y \path{android/bee.local.properties}, ambos excluidos de Git.
+  \item \textbf{Firmware:} con el ESP32-S3 conectado por USB, ejecuta \texttt{pio run -t upload}. Para cambiar de red Wi-Fi sin recompilar, escribe \texttt{wifi <SSID> <CONTRASEÑA>} en el monitor serie (115200 baudios).
+  \item \textbf{Intervalo de registro y alertas:} se cambian desde la app, en \emph{Ajustes} (120 s por defecto).
+\end{enumerate}
+
+\section{Funcionalidades principales}
+\begin{itemize}
+  \item \textbf{Panel:} estado general del sistema, conexiones (ESP32-S3, Wi-Fi, nube y registro histórico), alertas activas, indicadores de 24 h y sensores en vivo con mini gráficas.
+  \item \textbf{Colmena:} estetoscopio digital con audio en vivo de la cría y la piquera, por red local o por Internet; reducción de interferencias; clasificador de sonidos YAMNet en el teléfono; diagnóstico y datos técnicos.
+  \item \textbf{Historial y análisis:} consultas por periodo y agrupación; gráficos de línea, área y barras interactivos; comparación con el periodo anterior; KPIs, tendencias y valores inusuales; resúmenes diarios y semanales; tabla paginada y exportación a CSV y Excel.
+  \item \textbf{Ajustes:} intervalo de registro (30 s a 60 min), límites de alerta por variable, notificaciones y tema claro u oscuro.
+  \item \textbf{Firmware:} registro cada 120 s con búfer de 48 h ante cortes de red, audio comprimido bajo demanda y calibración del peso persistente.
+\end{itemize}
+
+\section{Cómo abrir y ejecutar el código fuente}
+\begin{enumerate}
+  \item Descarga el proyecto (sección 5).
+  \item Abre la carpeta \path{android/} en Android Studio y espera la sincronización de Gradle.
+  \item Crea \path{android/bee.local.properties} a partir de \path{android/bee.local.properties.example} (o con el script de configuración).
+  \item Conecta un teléfono o inicia un emulador y ejecuta la configuración \textbf{app} (botón \emph{Run}).
+\end{enumerate}
+Desde la línea de comandos, dentro de \path{android/}:
+\begin{cmd}
+gradlew assembleDebug \quad\quad\# APK de desarrollo\\
+gradlew testDebugUnitTest \# 27 pruebas unitarias\\
+gradlew assembleRelease \quad \# APK firmado (requiere android/keystore.properties)
+\end{cmd}
+Para firmar una versión propia, copia \path{android/keystore.properties.example} como \path{android/keystore.properties} y apunta a tu keystore. La guía completa está en el \href{\repo\#readme}{README del repositorio}.
+
+\vfill
+\begin{panel}
+\small\textbf{Equipo:} Hinojosa Apaza Jhon Yossep · Larico Ccaso Ronal Abelin · Huacani Diaz Yhon Alvaro · Flores Torres Héctor Carlos · Mamani Huallpa Clever Nandor · Huaracallo Sucari Jhon Alex.\\
+\textbf{Docente:} Mgtr. Zulma Santos Ventura — Escuela Profesional de Ingeniería de Sistemas y Desarrollo de Software, Universidad Nacional de Juliaca.
+\end{panel}
+
+\end{document}

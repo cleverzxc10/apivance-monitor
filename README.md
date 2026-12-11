@@ -12,7 +12,8 @@
 <p align="center">
   <a href="https://github.com/cleverzxc10/apivance-monitor/releases/latest"><b>⬇ Descargar el APK (v1.0.0)</b></a> ·
   <a href="docs/informe/Practica_Calificada_TIT_II.pdf">Informe del proyecto (PDF)</a> ·
-  <a href="docs/informe/APIVANCE_Presentacion.pptx">Presentación</a>
+  <a href="docs/informe/APIVANCE_Presentacion.pptx">Presentación</a> ·
+  <a href="docs/entrega/Entrega_ApiVance_Monitor.pdf">Documento de entrega</a>
 </p>
 
 ---
