@@ -1,0 +1,55 @@
+# ── Secretos y configuración local (NUNCA versionar) ─────────────────────────
+.secrets/
+android/local.properties
+android/bee.local.properties
+android/keystore.properties
+*.jks
+*.keystore
+*.p12
+.env
+.env.*
+
+# ── PlatformIO / firmware ESP32-S3 ───────────────────────────────────────────
+.pio/
+.platformio/
+
+# ── Android / Gradle ─────────────────────────────────────────────────────────
+android/.gradle/
+android/build/
+android/app/build/
+android/app/release/
+android/.idea/
+android/.kotlin/
+android/captures/
+*.iml
+*.apk
+*.aab
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ── Supabase CLI ─────────────────────────────────────────────────────────────
+supabase/.temp/
+supabase/.branches/
+
+# ── LaTeX / Tectonic (salidas intermedias) ───────────────────────────────────
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# ── Sistema operativo y editores ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+release/

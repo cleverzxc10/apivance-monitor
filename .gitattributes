@@ -1,0 +1,16 @@
+# Finales de línea normalizados (gradlew debe conservar LF en Linux/macOS)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.pptx binary
+*.docx binary
+*.wav binary
+*.tflite binary
+*.jar binary
+*.odttf binary
