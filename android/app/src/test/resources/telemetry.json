@@ -1,0 +1,66 @@
+{
+  "type": "snapshot",
+  "device": {
+    "id": "35b7926b-95fb-4e6f-8c83-1d95ebedd4c8",
+    "name": "Colmena 01"
+  },
+  "reading": {
+    "device_id": "35b7926b-95fb-4e6f-8c83-1d95ebedd4c8",
+    "boot_id": "00d324b4c8c06a62",
+    "sequence": 99,
+    "payload": {
+      "audio": {
+        "words": 512,
+        "status": "ok",
+        "rms_channel0": 4316.660465,
+        "rms_channel1": 1958.625806,
+        "sample_rate_hz": 16000
+      },
+      "brood": {
+        "status": "ok",
+        "humidity_rh": 53.81,
+        "temperature_c": 20.8
+      },
+      "upper": {
+        "status": "ok",
+        "humidity_rh": 55.11,
+        "temperature_c": 20.98
+      },
+      "weight": {
+        "kg": 0.375784,
+        "max": -186507,
+        "min": -186639,
+        "raw": -186585,
+        "gain": 64,
+        "tare": -46289,
+        "range": 132,
+        "status": "ok",
+        "calibrated": true,
+        "provisional": true,
+        "reference_kg": 0.511,
+        "counts_per_kg": -373342.5,
+        "profile_version": 1
+      },
+      "boot_id": "00d324b4c8c06a62",
+      "network": {
+        "rssi_dbm": -50
+      },
+      "sequence": 99,
+      "device_id": "35b7926b-95fb-4e6f-8c83-1d95ebedd4c8",
+      "uptime_ms": 201613,
+      "sampled_at": "2026-11-19T01:48:14Z",
+      "interval_ms": 2000,
+      "acceleration": {
+        "x_ms2": 0.313813,
+        "y_ms2": -10.23814,
+        "z_ms2": 4.001113,
+        "status": "ok",
+        "magnitude_ms2": 10.99668,
+        "output_rate_hz": 100
+      },
+      "schema_version": 1
+    },
+    "received_at": "2026-11-19T01:48:16.472605+00:00"
+  },
+  "server_time": "2026-11-19T01:48:17.472605+00:00"
+}

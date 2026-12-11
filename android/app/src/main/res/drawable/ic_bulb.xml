@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Smart insight lightbulb icon -->
+    <path
+        android:strokeColor="#FFF59E0B"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9,18 L15,18 M10,21 L14,21 M12,2 C7.58,2 4,5.58 4,10 C4,12.8 5.43,15.26 7.6,16.7 L16.4,16.7 C18.57,15.26 20,12.8 20,10 C20,5.58 16.42,2 12,2 Z" />
+</vector>

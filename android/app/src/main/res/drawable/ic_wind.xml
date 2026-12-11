@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Wind / Air flow icon -->
+    <path
+        android:strokeColor="#FF3B82F6"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9.59,4.59 A2,2 0 1,1 11,8 L2,8 M12.59,10.59 A2,2 0 1,1 14,14 L2,14 M17.59,16.59 A2,2 0 1,1 19,20 L2,20" />
+</vector>

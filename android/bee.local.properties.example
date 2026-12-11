@@ -1,0 +1,6 @@
+# Copiar como android/bee.local.properties (no se versiona) o generarlo con tools/configure_telemetry.py.
+# Estos valores se incorporan al APK como BuildConfig.
+supabase.url=https://PROJECT_REF.supabase.co
+supabase.publishableKey=sb_publishable_REEMPLAZAR
+bee.deviceId=00000000-0000-4000-8000-000000000000
+bee.viewerToken=REEMPLAZAR_POR_CAPACIDAD_DE_LECTURA_64_HEX

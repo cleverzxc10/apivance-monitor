@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Water / Dew droplet icon -->
+    <path
+        android:fillColor="#FF0284C7"
+        android:strokeColor="#FF0284C7"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,2.69 L12,2.69 C10.15,5.1 6,10.61 6,14.5 C6,17.81 8.69,20.5 12,20.5 C15.31,20.5 18,17.81 18,14.5 C18,10.61 13.85,5.1 12,2.69 Z M9.5,13.5 C9.5,12.12 10.62,11 12,11" />
+</vector>

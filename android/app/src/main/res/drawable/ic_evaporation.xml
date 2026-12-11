@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Evaporative vapor & dehydration flow -->
+    <path
+        android:strokeColor="#FFD97706"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M6,19 C6,16 9,15 9,12 C9,9 6,8 6,5 M12,19 C12,16 15,15 15,12 C15,9 12,8 12,5 M18,19 C18,16 21,15 21,12 C21,9 18,8 18,5" />
+</vector>
