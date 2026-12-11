@@ -2,8 +2,8 @@
 
 | Archivo o carpeta | Contenido |
 |---|---|
-| `Practica_Calificada_TIT_II.tex` | Fuente LaTeX del informe |
-| `Practica_Calificada_TIT_II.pdf` | Informe final compilado |
+| `Informe_ApiVance_Monitor.tex` | Fuente LaTeX del informe |
+| `Informe_ApiVance_Monitor.pdf` | Informe final compilado |
 | `enunciado/` | Enunciado original de la práctica  |
 | `figuras/` | Figuras usadas por el informe (fotos recortadas, logotipo, capturas, gráficos) |
 | `imagenes/` | Fotografías originales del proyecto |
@@ -18,8 +18,8 @@ Requiere XeLaTeX (TeX Live/MiKTeX) o [Tectonic](https://tectonic-typesetting.git
 
 ```bash
 cd docs/informe
-tectonic Practica_Calificada_TIT_II.tex
-# o bien: xelatex Practica_Calificada_TIT_II.tex (dos veces, para el índice)
+tectonic Informe_ApiVance_Monitor.tex
+# o bien: xelatex Informe_ApiVance_Monitor.tex (dos veces, para el índice)
 ```
 
 Para regenerar las figuras (opcional): `python scripts/generar_figuras.py`. La serie histórica se descarga de Supabase solo si existe `.secrets/bee.local.json`.

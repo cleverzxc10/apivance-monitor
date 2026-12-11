@@ -11,9 +11,9 @@
 
 <p align="center">
   <a href="https://github.com/cleverzxc10/apivance-monitor/releases/latest"><b>⬇ Descargar el APK (v1.0.0)</b></a> ·
-  <a href="docs/informe/Practica_Calificada_TIT_II.pdf">Informe del proyecto (PDF)</a> ·
+  <a href="docs/informe/Informe_ApiVance_Monitor.pdf">Informe del proyecto (PDF)</a> ·
   <a href="docs/informe/APIVANCE_Presentacion.pptx">Presentación</a> ·
-  <a href="docs/entrega/Entrega_ApiVance_Monitor.pdf">Documento de entrega</a>
+  <a href="docs/entrega/Codigo_y_APK_ApiVance_Monitor.pdf">Código y APK (documento de entrega)</a>
 </p>
 
 ---
@@ -140,7 +140,7 @@ Para firmar tu propia versión release copia `android/keystore.properties.exampl
 - El búfer histórico de 48 h cubre cortes de red, no cortes de alimentación.
 - Los rangos biológicos usados en las interpretaciones son hipótesis de trabajo, no reglas diagnósticas validadas.
 
-Más detalles en [docs/NOTAS_TECNICAS.md](docs/NOTAS_TECNICAS.md) y en el [informe](docs/informe/Practica_Calificada_TIT_II.pdf).
+Más detalles en [docs/NOTAS_TECNICAS.md](docs/NOTAS_TECNICAS.md) y en el [informe](docs/informe/Informe_ApiVance_Monitor.pdf).
 
 ## Equipo
 
